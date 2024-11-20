@@ -1,0 +1,35 @@
+.FAQ {
+    border-top: solid 1px;
+}
+
+.QA {
+    display:inline-block;
+    border-bottom:solid 1px;
+    padding-left: 20px;
+    padding-right: 20px;
+    width:100%;
+}
+
+.FAQ_Qst {
+    font-size: larger;
+}
+
+.FAQ_Ans {
+    font-size:medium;
+    color: grey;
+    display: none;
+    padding-left: 30px;
+}
+
+.QA:hover  p{
+    display:inline-block;
+}
+
+.FAQ_Qst:hover {
+    color: navy;
+}
+
+.FAQ img {
+    width: 30px;
+    display: inline-block;
+}
