@@ -19,17 +19,23 @@
     color: grey;
     display: none;
     padding-left: 30px;
+    padding-right: 30px;
 }
 
 .QA:hover  p{
     display:inline-block;
 }
+.QA:hover  img{
+    transform: rotate(180deg);
+}
 
 .FAQ_Qst:hover {
     color: navy;
+    font-size: 20px;
 }
 
 .FAQ img {
     width: 30px;
-    display: inline-block;
+    float: right;
+    padding-right: 50px;
 }
