@@ -1,5 +1,4 @@
 .FAQ {
-    border-top: solid 1px;
     padding-top: 20px;
 }
 
@@ -32,4 +31,12 @@
     width: 30px;
     float: right;
     padding-right: 50px;
+}
+
+.title {
+    border-bottom: solid 1px;
+    padding-left: 50px;
+    background-color: aquamarine;
+    padding-top: 20px;
+    border-radius: 5px;
 }
