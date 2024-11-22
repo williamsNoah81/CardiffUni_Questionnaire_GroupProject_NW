@@ -3,7 +3,7 @@
 }
 
 .QA {
-    display:inline-block;
+    display:block;
     border-bottom:solid 1px;
     padding-left: 20px;
     padding-right: 20px;
@@ -22,12 +22,13 @@
     padding-right: 30px;
 }
 
-.QA:hover  p{
-    display:inline-block;
-}
-.QA:hover  img{
+/* .QA:hover  p{
+    display:block;
+} */
+
+/* .QA:hover  img{
     transform: rotate(180deg);
-}
+} */
 
 .FAQ_Qst:hover {
     color: navy;
