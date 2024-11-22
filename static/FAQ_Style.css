@@ -1,5 +1,6 @@
 .FAQ {
     border-top: solid 1px;
+    padding-top: 20px;
 }
 
 .QA {
@@ -21,14 +22,6 @@
     padding-left: 30px;
     padding-right: 30px;
 }
-
-/* .QA:hover  p{
-    display:block;
-} */
-
-/* .QA:hover  img{
-    transform: rotate(180deg);
-} */
 
 .FAQ_Qst:hover {
     color: navy;
