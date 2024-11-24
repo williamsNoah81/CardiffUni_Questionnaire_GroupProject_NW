@@ -12,11 +12,11 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             
             // gets the list of arrows
-            let arrows = document.getElementsByClassName("arrow")
+            let arrows = document.getElementsByClassName("img-fluid")
             // creates a click event listener for every arrow and
             // calls openedQuestion using the clicked arrow's ID
-            for (let arrow in arrows) {
-                arrows[arrow].addEventListener("click", function() {openedQuestion(this.id)} )
+            for (let i in arrows) {
+                arrows[i].addEventListener("click", function() {openedQuestion(this.id)} )
             }
 
         }
@@ -40,7 +40,7 @@ function loadedQuestions(question, ID) {
     ddArrow.setAttribute("alt", "Dropdown Arrow");
     let arrowID = "arrow" + IDstr
     ddArrow.setAttribute("id", arrowID);
-    ddArrow.setAttribute("class", "arrow");
+    ddArrow.setAttribute("class", "img-fluid");
 
     // creates paragraph element for the question, sets class and text
     // also appends the image onto it, so that the image is within the paragraph

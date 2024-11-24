@@ -1,7 +1,3 @@
-.FAQ {
-    padding-top: 20px;
-}
-
 .QA {
     display:block;
     border-bottom:solid 1px;
@@ -11,6 +7,7 @@
 }
 
 .FAQ_Qst {
+    padding-top: 20px;
     font-size: larger;
 }
 
