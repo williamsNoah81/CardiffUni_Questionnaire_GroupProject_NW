@@ -1,20 +1,29 @@
+<!-- connecting this file to the template file created -->
 {% extends 'FAQ_template.html' %}
 
 <html>
     <head>
+        <!-- Giving title -->
         {% block title %}
         Frequently Asked Questions
         {% endblock %}
+
+        <!-- adding my stylesheet -->
         {% block css %}
         <link rel="stylesheet" href="/static/FAQ_Style.css">
+        {% endblock %}
+
+        <!-- adding my script -->
+        {% block js %}
+        <script src = "/static/FAQ_Script.js"></script>
         {% endblock %}
     </head>
 
     <body>
-        {% block js %}
-        <script src = "/static/FAQ_Script.js"></script>
-        {% endblock %}
+        <!-- adding the main content of the file -->
         {% block main %}
+        <!-- creating the page's heading, classes for
+            a small element used to seperate intials from th rest of the words -->
         <header class = "title">
             <h1 class = "display-4">
                 F<small class = "text-body-secondary">requently </small>
@@ -22,7 +31,10 @@
                 Q<small class = "text-body-secondary">uestions </small>
             </h1>
         </header>
+        <!-- the div used to be appended to in the javascript -->
         <div ID = "FAQ" class = "FAQ">
+            <!-- the layout of each question, which is created by the javascript -->
+
             <!-- <div class = "QA">
                 <p class = "FAQ_Qst">1. What is data maturity?
                     <img src="/static/img/dropDownArrow.webp" alt="Dropdown Arrow"></p>
