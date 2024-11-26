@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title|default('User Dashboard') }}{% endblock %}
+
+{% block page_styles %}
+{% assets "dashboard_scss" %}
+<link rel="stylesheet" href="{{ ASSET_URL }}">
+{% endassets %}
+{% endblock %}
+
+<!--Main content-->
+
+{% block content %}
+<!--Charts Example Section-->
+<header class="headerBlock">
+<p>
+    Find statistics, charts and more about your account here.
+</p>
+</header>
+<!--Quick Actions-->
+<section class="container-fluid">
+    <h3 class="text">Quick actions</h3>
+    <!--Creates Quick actions-->
+    <div class="QuickActions" id="quickActionsGrid">
+        <div class="row g-4">
+            <!-- Add New User -->
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-user-plus fa-2x text-primary"></i>
+                        </div>
+                        <h5 class="card-title">Place Holder</h5>
+                        <p class="card-text small text-muted">Create new user account</p>
+                        <button class="btn btn-outline-primary btn-sm mt-2" onclick="handleAddUser()">
+                            Add User Placeholder button
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generate Report -->
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-file-alt fa-2x text-success"></i>
+                        </div>
+                        <h5 class="card-title">Randomiser Demo</h5>
+                        <p class="card-text small text-muted">Generate random data for charts</p>
+                        <button class="btn btn-outline-success btn-sm mt-2" onclick="handleGenerateReport()">
+                            Generate
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Analytics -->
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-chart-line fa-2x text-info"></i>
+                        </div>
+                        <h5 class="card-title">Analytics</h5>
+                        <p class="card-text small text-muted">View detailed analytics</p>
+                        <button class="btn btn-outline-info btn-sm mt-2" onclick="createStatsOverview()">
+                            View
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-cog fa-2x text-secondary"></i>
+                        </div>
+                        <h5 class="card-title">Settings</h5>
+                        <p class="card-text small text-muted">Manage system settings</p>
+                        <button class="btn btn-outline-secondary btn-sm mt-2">
+                            Configure Placeholder
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--Charts-->
+<section class="container" id="chartsGrid">
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+{# Jinja: url_for function generates URL for static file #}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+<!--Chart JS (experimental)-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+{% endblock %}

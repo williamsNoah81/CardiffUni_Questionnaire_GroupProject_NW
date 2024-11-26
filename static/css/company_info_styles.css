@@ -1,0 +1,111 @@
+h1 {
+  font-size: 3.5rem;
+  text-align: center; }
+
+h2, h3 {
+  font-size: 2.5rem;
+  text-align: center; }
+
+p {
+  font-size: 1.5rem;
+  text-align: center; }
+
+@media (max-width: 768px) {
+  h1, h2, h3 {
+    font-size: 2rem;
+    text-align: center; }
+  p {
+    font-size: 1rem;
+    text-align: center; } }
+
+.carousel-container .carousel {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+  border-radius: 0.5rem;
+  overflow: hidden; }
+  .carousel-container .carousel .carousel-item {
+    opacity: 0;
+    transition: opacity 0.7s ease-in-out; }
+    .carousel-container .carousel .carousel-item.active {
+      opacity: 1; }
+    .carousel-container .carousel .carousel-item-next.carousel-item-start, .carousel-container .carousel .carousel-item-prev.carousel-item-end {
+      transform: translateX(0);
+      transition: transform 0.7s ease-in-out; }
+    .carousel-container .carousel .carousel-item-next, .carousel-container .carousel .carousel-item-end:not(.active) {
+      transform: translateX(100%);
+      transition: transform 0.7s ease-in-out; }
+    .carousel-container .carousel .carousel-item-prev, .carousel-container .carousel .carousel-item-start:not(.active) {
+      transform: translateX(-100%);
+      transition: transform 0.7s ease-in-out; }
+
+@media (max-width: 768px) {
+  .carousel-container .carousel-item img {
+    height: 40vh !important; } }
+
+.carousel-container .carousel-control-prev,
+.carousel-container .carousel-control-next {
+  width: 10%;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out; }
+  .carousel-container .carousel-control-prev:hover,
+  .carousel-container .carousel-control-next:hover {
+    opacity: 1; }
+
+.carousel-container:hover .carousel-control-prev,
+.carousel-container:hover .carousel-control-next {
+  opacity: 0.7; }
+
+.carousel-container .carousel-indicators {
+  margin-bottom: 1rem; }
+  .carousel-container .carousel-indicators button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin: 0 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease; }
+    .carousel-container .carousel-indicators button.active {
+      transform: scale(1.2); }
+    .carousel-container .carousel-indicators button:hover {
+      transform: scale(1.1); }
+
+.card {
+  transition: transform 0.2s ease-in-out; }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+  .card .card-img-top {
+    border-radius: 50%;
+    transition: transform 0.2s ease-in-out; }
+  .card .card-title {
+    color: #333;
+    font-weight: 600; }
+  .card .card-subtitle {
+    color: #666; }
+  .card .card-text {
+    color: #555;
+    font-size: 0.9rem;
+    line-height: 1.5; }
+
+.footer .social-links a {
+  transition: color 0.3s ease; }
+  .footer .social-links a:hover {
+    color: #0d6efd !important; }
+
+.footer ul li a {
+  transition: color 0.3s ease; }
+  .footer ul li a:hover {
+    color: #0d6efd !important; }
+
+@media (max-width: 768px) {
+  .footer .social-links {
+    margin-bottom: 2rem; }
+  .footer h5 {
+    margin-top: 1rem; } }
+
+.bg-body-tertiary {
+  justify-content: right; }
+  .bg-body-tertiary .navbar-toggler {
+    margin: 1rem; }
+
+#cardContainer {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
