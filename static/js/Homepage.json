@@ -13,14 +13,14 @@
 
     {
         "Heading" : "Quiz",
-        "Body" : "here, you can take an anonymous quiz that assesses your current level in your business and organization.",
+        "Body" : "Here, you can take an anonymous quiz that assesses your current level in your business and organization.",
         "URL" : "https://www.gov.uk/government/news/introducing-the-government-data-maturity-model"
     },
 
     {
-        "Heading" : "Quiz History",
+        "Heading" : "Dashboard(Admin only.",
         "Body" : "You can visit past assessments and reviews concerning them, as well as retake certain quizzes.",
-        "URL" : "https://www.gov.uk/government/news/introducing-the-government-data-maturity-model"
+        "URL" : "/dashboard"
     },
 
     {
@@ -32,6 +32,6 @@
     {
         "Heading" : "Company Team Info",
         "Body" : "More Information about us here.",
-        "URL" : "https://www.gov.uk/government/news/introducing-the-government-data-maturity-model"
+        "URL" : "/"
     }
 ]
