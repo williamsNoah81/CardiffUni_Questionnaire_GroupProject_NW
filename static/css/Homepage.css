@@ -1,23 +1,6 @@
 .Homepage  {
-    background-image: url(/static/img/background1.jpg);
-    background-repeat: no-repeat;
-    background-size:cover;
-    background-attachment: scroll;
     color: darkgoldenrod;
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-}
-
-.Header {
-    font-size: x-large;
-    background-color: black;
-    border: solid 1px black;
-    border-radius: 25px;
-    padding: 50px;
-    margin-bottom: 20px;
-}
-
-.Header_Body {
-    text-align: center
 }
 
 .Section {
@@ -49,6 +32,7 @@
 
 .Section_Body {
     font-style: italic;
+    word-break: break-all;
 }
 
 .Section img {

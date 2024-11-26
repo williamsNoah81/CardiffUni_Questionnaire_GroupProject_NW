@@ -11,9 +11,9 @@ function fetchJSON() {
         })
         .then(homepage => {
             for (let i in homepage) {
-                websiteOverview(homepage[i]);
+                websiteOverview(homepage[i]) 
             }
-        })            
+        })
         .catch((error) =>
             console.error("Unable to fetch data:", error));
 }
@@ -26,8 +26,10 @@ function websiteOverview(homepage) {
 
     ///Sets the image icon by the Section Head.
     const holdingImage = document.createElement("img");
-    holdingImage.setAttribute("src", "/static/img/background1.jpg");
+    holdingImage.setAttribute("src", "static/img/Media.png");
     holdingImage.setAttribute("alt", "Icon");
+ 
+    console.log("This works now.")
 
     /// Sets the Section Head along with the image
     /// icon beside it.
@@ -51,8 +53,8 @@ function websiteOverview(homepage) {
 
     ///Classifies the Section class under Homepage
     ///div class, using for CSS stylesheet.
-    const main = document.createElement("div");
-    main.setAttribute("class", "Homepage");
+    const main = document.getElementById("Homepage");
     main.appendChild(section);
 }
 
+fetchJSON()
