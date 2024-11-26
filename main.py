@@ -14,8 +14,12 @@ def hello():
     return 'Wrong Page, try again.'
 
 @app.route('/Homepage')
-def movies_page_test():
+def Homepage():
     return render_template('Homepage.html')
+
+@app.route('/FAQ')
+def FAQ():
+    return render_template('FAQ.html')
 
 if __name__ == '__main__':
     app.run(debug=True)
