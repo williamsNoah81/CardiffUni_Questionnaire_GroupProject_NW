@@ -11,6 +11,11 @@
     font-size: larger;
 }
 
+.FAQ_Qst img {
+    width: 30px;
+    float: right;
+}
+
 .FAQ_Ans {
     font-size:medium;
     color: grey;
@@ -22,12 +27,6 @@
 .FAQ_Qst:hover {
     color: navy;
     font-size: 20px;
-}
-
-.FAQ img {
-    width: 30px;
-    float: right;
-    padding-right: 50px;
 }
 
 .title {
