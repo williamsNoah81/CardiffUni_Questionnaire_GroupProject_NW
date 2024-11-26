@@ -16,9 +16,9 @@ function websiteOverview(homepage) {
     let sBody = homepage.Body;
 
     ///Sets the image icon by the Section Head.
-    const holdingImage = document.createElement("img")
-    holdingImage.setAttribute("src", "/static/img/background2.jpg")
-    holdingImage.setAttribute("alt", "Icon")
+    const holdingImage = document.createElement("img");
+    holdingImage.setAttribute("src", "/static/img/background2.jpg");
+    holdingImage.setAttribute("alt", "Icon");
 
     /// Sets the Section Head along with the image
     /// icon beside it.
@@ -42,7 +42,6 @@ function websiteOverview(homepage) {
 
     ///Classifies the Section class under Homepage
     ///div class, using for CSS stylesheet.
-    const home = document.createElement("div")
-    home.setAttribute("class", "Homepage")
-    home.appendChild(section)
+    const home = document.getElementById("Homepage");
+    home.appendChild(section);
 }
