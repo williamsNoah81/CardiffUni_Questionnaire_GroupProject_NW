@@ -11,15 +11,11 @@ app = Flask(__name__,
 
 @app.route('/')
 def hello():
-    return 'Hello, World!'
+    return 'Wrong Page, try again.'
 
-@app.route('/FAQ')
-def FAQ():
-    return render_template('FAQ.html')
-
-@app.route('/FAQ_template')
-def FAQtemplate():
-    return render_template('FAQ_template.html')
+@app.route('/Homepage')
+def movies_page_test():
+    return render_template('Homepage.html')
 
 if __name__ == '__main__':
     app.run(debug=True)

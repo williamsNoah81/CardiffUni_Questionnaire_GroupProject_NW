@@ -1,0 +1,44 @@
+.Homepage  {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.Section {
+    padding-top: 5%;
+    padding-bottom: 5%;
+    padding-left: 7%;
+    padding-right: 7%;
+    margin-top: 5cqmax;
+    margin-bottom: 5cqmax;
+    margin-left: 3%;
+    margin-right: auto;
+    width: 30%;
+    border: solid 5px;
+    border-radius: 20px;
+    border-style: groove;
+    display: inline-block;
+    background-color: white;
+    text-align: left;
+}
+
+.Section:hover p{
+    font-size: large;
+}
+
+.Section_Heading {
+    text-decoration-line: underline;
+    text-decoration-color: black;
+}
+
+.Section_Body {
+    font-style: italic;
+    word-break: break-all;
+}
+
+.Section img {
+    width: 50px;
+    float: right;
+}
+
+a {
+    color: black;
+}
