@@ -1,23 +1,29 @@
-/// Should theoretically run JSON File
-document.addEventListener("DOMContentLoaded", () => {
-    fetch("/static/Homepage.json")
-    .then((response) => response.json())
-    .then(homepage => {
-            for (let i in homepage) {
-                websiteOverview(homepage[i]);
+/// Sets the JSON file to be fetched and sent to the 
+/// console log
+function fetchJSON() {
+    fetch("/static/js/Homepage.json")
+        .then((res) => {
+            if (!res.ok) {
+                throw new Error
+                    (`HTTP error! Status: ${res.status}`);
             }
-        }
-    );
-})
+            return res.json();
+        })
+        .then((homepage) =>
+            console.log(homepage))
+        .catch((error) =>
+            console.error("Unable to fetch data:", error));
+}
 
 /// Should theoretically function.
-function websiteOverview(homepage) {
+function websiteOverview() {
+
     let sHead = homepage.Heading;
     let sBody = homepage.Body;
 
     ///Sets the image icon by the Section Head.
     const holdingImage = document.createElement("img");
-    holdingImage.setAttribute("src", "/static/img/background2.jpg");
+    holdingImage.setAttribute("src", "/static/img/background1.jpg");
     holdingImage.setAttribute("alt", "Icon");
 
     /// Sets the Section Head along with the image
@@ -25,7 +31,7 @@ function websiteOverview(homepage) {
     const sectionHead = document.createElement("p");
     sectionHead.setAttribute("class", "Section_Heading");
     sectionHead.textContent = sHead;
-    sectionHead.appendChild(holdingImage)
+    sectionHead.appendChild(holdingImage);
 
     ///Sets the Section Body below the Section head.
     const sectionBody = document.createElement("p");
@@ -42,6 +48,10 @@ function websiteOverview(homepage) {
 
     ///Classifies the Section class under Homepage
     ///div class, using for CSS stylesheet.
-    const home = document.getElementById("Homepage");
-    home.appendChild(section);
+    const main = document.createElement("div");
+    main.setAttribute("class", "Homepage");
+    main.appendChild(section);
 }
+
+fetchJSON()
+websiteOverview()
