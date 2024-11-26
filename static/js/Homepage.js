@@ -9,16 +9,19 @@ function fetchJSON() {
             }
             return res.json();
         })
-        .then((homepage) =>
-            console.log(homepage))
+        .then(homepage => {
+            for (let i in homepage) {
+                websiteOverview(homepage[i]);
+            }
+        })            
         .catch((error) =>
             console.error("Unable to fetch data:", error));
 }
 
 /// Should theoretically function.
-function websiteOverview() {
+function websiteOverview(homepage) {
 
-    let sHead = homepage.Heading;
+    let sHead = homepage["Heading"];
     let sBody = homepage.Body;
 
     ///Sets the image icon by the Section Head.
@@ -53,5 +56,3 @@ function websiteOverview() {
     main.appendChild(section);
 }
 
-fetchJSON()
-websiteOverview()
