@@ -1,5 +1,5 @@
 <!-- connecting this file to the template file created -->
-{% extends 'FAQ_template.html' %}
+{% extends 'base.html' %}
 
 <html>
     <head>
@@ -9,19 +9,19 @@
         {% endblock %}
 
         <!-- adding my stylesheet -->
-        {% block css %}
+        {% block page_styles %}
         <link rel="stylesheet" href="/static/FAQ_Style.css">
         {% endblock %}
 
         <!-- adding my script -->
-        {% block js %}
+        {% block extra_js %}
         <script src = "/static/FAQ_Script.js"></script>
         {% endblock %}
     </head>
 
     <body>
         <!-- adding the main content of the file -->
-        {% block main %}
+        {% block content %}
         <!-- creating the page's heading, classes for
             a small element used to seperate intials from th rest of the words -->
         <header class = "title">

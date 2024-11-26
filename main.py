@@ -33,5 +33,9 @@ def company_info():
 def about():
     return render_template("user_dashboard.html")
 
+@app.route('/FAQ')
+def FAQpage():
+    return render_template("FAQ.html")
+
 if __name__ == '__main__':
     app.run(debug=True)
