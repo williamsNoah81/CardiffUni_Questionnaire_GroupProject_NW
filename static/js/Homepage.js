@@ -1,5 +1,5 @@
 /// Sets the JSON file to be fetched and sent to the 
-/// console log
+/// website function.
 function fetchJSON() {
     fetch("/static/js/Homepage.json")
         .then((res) => {
@@ -22,13 +22,16 @@ function fetchJSON() {
 function websiteOverview(homepage) {
 
     let sHead = homepage["Heading"];
-    let sBody = homepage.Body;
+    let sBody = homepage["Body"];
+    let sURL = homepage["URL"]
+
 
     ///Sets the image icon by the Section Head.
     const holdingImage = document.createElement("img");
     holdingImage.setAttribute("src", "static/img/Media.png");
     holdingImage.setAttribute("alt", "Icon");
  
+    ///Code used to debug.
     console.log("This works now.")
 
     /// Sets the Section Head along with the image
@@ -51,10 +54,17 @@ function websiteOverview(homepage) {
     section.appendChild(sectionHead);
     section.appendChild(sectionBody);
 
+    ///Sets each Section as a URL to more exposition of
+    ///each short description.
+    const sectionURL = document.createElement("a");
+    sectionURL.setAttribute("href", sURL);
+    sectionURL.appendChild(section);
+
     ///Classifies the Section class under Homepage
     ///div class, using for CSS stylesheet.
     const main = document.getElementById("Homepage");
-    main.appendChild(section);
+    main.appendChild(sectionURL);
 }
 
+///Calls the function.
 fetchJSON()

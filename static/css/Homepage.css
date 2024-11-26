@@ -1,5 +1,4 @@
 .Homepage  {
-    color: darkgoldenrod;
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
 }
 
@@ -17,7 +16,7 @@
     border-radius: 20px;
     border-style: groove;
     display: inline-block;
-    background-color: black;
+    background-color: white;
     text-align: left;
 }
 
@@ -27,7 +26,7 @@
 
 .Section_Heading {
     text-decoration-line: underline;
-    text-decoration-color: darkgoldenrod;
+    text-decoration-color: black;
 }
 
 .Section_Body {
@@ -38,4 +37,8 @@
 .Section img {
     width: 50px;
     float: right;
+}
+
+a {
+    color: black;
 }
