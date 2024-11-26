@@ -1,0 +1,18 @@
+{
+  "staff": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "position": "CEO",
+      "bio": "John has over 15 years of experience in technology leadership.",
+      "image": "https://randomuser.me/api/portraits/men/1.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Jane Smith",
+      "position": "CTO",
+      "bio": "Jane leads our technical initiatives with 12 years of expertise.",
+      "image": "https://randomuser.me/api/portraits/women/1.jpg"
+    }
+  ]
+}

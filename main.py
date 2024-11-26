@@ -1,21 +1,37 @@
-from flask import Flask, render_template, request, jsonify
-import json
-import os
-from datetime import datetime
+from flask import Flask, render_template
+from flask_assets import Environment, Bundle
 
 app = Flask(__name__,
             static_url_path='/static',
             static_folder='static',
             template_folder='Templates'
             )
+#Building the environment for flask assets
+assets = Environment(app)
 
+company_scss = Bundle('scss/company_info_styles.scss',
+              filters='libsass',
+              output='css/company_info_styles.css') #Only .css files
+
+dashboard_scss = Bundle('scss/dashboard.scss',
+                      filters='libsass',
+                      output='css/dashboard.css') #Only .css files
+
+
+#Company Scss
+assets.register('company_scss', company_scss)
+#User Dashboard Scss
+assets.register('dashboard_scss', dashboard_scss)
+
+
+#App routes
 @app.route('/')
-def hello():
-    return 'Wrong Page, try again.'
+def company_info():
+    return render_template("company_info.html")
 
-@app.route('/Homepage')
-def movies_page_test():
-    return render_template('Homepage.html')
+@app.route('/dashboard')
+def about():
+    return render_template("user_dashboard.html")
 
 if __name__ == '__main__':
     app.run(debug=True)
