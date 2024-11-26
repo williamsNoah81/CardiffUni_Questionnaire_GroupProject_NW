@@ -1,0 +1,38 @@
+.QA {
+    display:block;
+    border-bottom:solid 1px;
+    padding-left: 20px;
+    padding-right: 20px;
+    width:100%;
+}
+
+.FAQ_Qst {
+    padding-top: 20px;
+    font-size: larger;
+}
+
+.FAQ_Qst img {
+    width: 30px;
+    float: right;
+}
+
+.FAQ_Ans {
+    font-size:medium;
+    color: grey;
+    display: none;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+.FAQ_Qst:hover {
+    color: navy;
+    font-size: 20px;
+}
+
+.title {
+    border-bottom: solid 1px;
+    padding-left: 50px;
+    padding-top: 20px;
+    border-radius: 5px;
+    background-color: #7ff9c2;
+}
