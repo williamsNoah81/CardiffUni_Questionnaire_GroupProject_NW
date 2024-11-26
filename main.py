@@ -32,6 +32,7 @@ def company_info():
 @app.route('/dashboard')
 def about():
     return render_template("user_dashboard.html")
+    
 @app.route('/Homepage')
 def Homepage():
     return render_template('Homepage.html')

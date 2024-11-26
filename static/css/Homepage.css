@@ -2,6 +2,21 @@
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
 }
 
+.Header {
+    font-size: x-large;
+    background-color: black;
+    border: solid 1px black;
+    border-radius: 25px;
+    padding: 50px;
+    margin-bottom: 20px;
+}
+
+.Header_Body {
+    text-align: center;
+    color: white;
+    font-size: xx-large;
+}
+
 .Section {
     padding-top: 5%;
     padding-bottom: 5%;
