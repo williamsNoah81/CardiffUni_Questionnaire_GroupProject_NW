@@ -41,9 +41,9 @@ def Homepage():
 def FAQ():
     return render_template('FAQ.html')
 
-@app.route('/FAQ')
-def FAQ():
-    return render_template("FAQ.html")
+@app.route('/Login')
+def Login():
+    return render_template("log_in.html")
 
 if __name__ == '__main__':
     app.run(debug=True)

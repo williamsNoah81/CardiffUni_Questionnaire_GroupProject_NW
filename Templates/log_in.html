@@ -1,0 +1,60 @@
+<!-- connecting this file to the template file created -->
+{% extends 'base.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Giving title -->
+    {% block title %}
+    Log in
+    {% endblock %}
+
+    <!-- adding my stylesheet -->
+    {% block page_styles %}
+    <link rel="stylesheet" href="/static/css/log_in_style.css">
+    {% endblock %}
+</head>
+<body>
+    <!-- adding the main content of the file -->
+    {% block content %}
+    <form class = "login_signup_form">
+        <select class="form-select" aria-label="Select form">
+            <option selected>Log in</option>
+            <option value="1">Sign up</option>
+        </select>
+
+        <!-- Log in form -->
+        <div class="mb-3">
+          <label for="companyName" class="form-label">Name of Company</label>
+          <input type="text" class="form-control" id="companyName" aria-describedby="nameText">
+          <div id="nameText" class="form-text">Input company name.</div>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="password" aria-describedby="passwordText">
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+
+        <!-- Sign Up form -->
+        <div class="mb-3">
+            <label for="companyName" class="form-label">Name of Company</label>
+            <input type="text" class="form-control" id="companyName" aria-describedby="nameText">
+            <div id="nameText" class="form-text">This will act as your username, make sure all employees know this.</div>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" aria-describedby="passwordText">
+            <div id="passwordText" class="form-text">This will be used by all employees to access the system.</div>
+          </div>
+          <div class="mb-3">
+            <label for="passwordConfirm" class="form-label">Confirm Password</label>
+            <input type="password" class="form-control" id="passwordConfirm" aria-describedby="passwordCText">
+            <div id="passwordCText" class="form-text">Make sure that passwords match.</div>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    {% endblock %}
+</body>
+</html>
