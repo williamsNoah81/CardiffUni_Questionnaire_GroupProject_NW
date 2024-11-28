@@ -13,39 +13,45 @@
 
     <!-- adding my stylesheet -->
     {% block page_styles %}
-    <link rel="stylesheet" href="/static/css/log_in_style.css">
+    <!-- <link rel="stylesheet" href="/static/css/log_in_style.css"> -->
     {% endblock %}
 </head>
 <body>
     <!-- adding the main content of the file -->
     {% block content %}
-    <form class = "login_signup_form">
-        <select class="form-select" aria-label="Select form">
-            <option selected>Log in</option>
-            <option value="1">Sign up</option>
+    <section class = "login_signup_form">
+      <form id = "Select">
+        <select class="form-select" aria-label="Select form" ID = "selectForm">
+            <option selected value = "0">Log in</option>
+            <option value = "1">Sign up</option>
         </select>
-
+        <button type="submit" class="btn btn-secondary" onclick = changeForm()>Select</button>
+      </form>
+        
         <!-- Log in form -->
-        <div class="mb-3">
-          <label for="companyName" class="form-label">Name of Company</label>
-          <input type="text" class="form-control" id="companyName" aria-describedby="nameText">
-          <div id="nameText" class="form-text">Input company name.</div>
-        </div>
-        <div class="mb-3">
-          <label for="password" class="form-label">Password</label>
-          <input type="password" class="form-control" id="password" aria-describedby="passwordText">
-        </div>
-        <button type="submit" class="btn btn-primary">Submit</button>
-
-        <!-- Sign Up form -->
-        <div class="mb-3">
+        <form id = "LogIn" class = "LogIn">
+          <div class="mb-3" id = "LogIn">
             <label for="companyName" class="form-label">Name of Company</label>
-            <input type="text" class="form-control" id="companyName" aria-describedby="nameText">
+            <input type="text" class="form-control" id="companyNameLogIn" aria-describedby="nameText">
+            <div id="nameText" class="form-text">Input company name.</div>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="passwordLogIn" aria-describedby="passwordText">
+          </div>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+        
+        <!-- Sign Up form -->
+        <form id = "SignUp" class = "SignUp">
+          <div class="mb-3">
+            <label for="companyName" class="form-label">Name of Company</label>
+            <input type="text" class="form-control" id="companyNameSignUp" aria-describedby="nameText">
             <div id="nameText" class="form-text">This will act as your username, make sure all employees know this.</div>
           </div>
           <div class="mb-3">
             <label for="password" class="form-label">Password</label>
-            <input type="password" class="form-control" id="password" aria-describedby="passwordText">
+            <input type="password" class="form-control" id="passwordSignUp" aria-describedby="passwordText">
             <div id="passwordText" class="form-text">This will be used by all employees to access the system.</div>
           </div>
           <div class="mb-3">
@@ -54,7 +60,11 @@
             <div id="passwordCText" class="form-text">Make sure that passwords match.</div>
           </div>
           <button type="submit" class="btn btn-primary">Submit</button>
-      </form>
+        </form>
+      </section>
+    {% endblock %}
+    {% block extra_js %}
+    <script src = "/static/js/Login_Script.js "></script>
     {% endblock %}
 </body>
 </html>
