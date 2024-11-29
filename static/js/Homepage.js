@@ -37,20 +37,20 @@ function websiteOverview(homepage) {
     /// Sets the Section Head along with the image
     /// icon beside it.
     const sectionHead = document.createElement("p");
-    sectionHead.setAttribute("class", "Section_Heading");
+    sectionHead.setAttribute("class", "SectionHeading");
     sectionHead.textContent = sHead;
     sectionHead.appendChild(holdingImage);
 
     ///Sets the Section Body below the Section head.
     const sectionBody = document.createElement("p");
-    sectionBody.setAttribute("class", "Section_Body");
+    sectionBody.setAttribute("class", "SectionBody");
     sectionBody.textContent = sBody;
 
     ///Classifies the Section Head and Section Body
     ///in a div class "Section". Mainly to connect
     ///with CSS stylesheet
     const section = document.createElement("div");
-    section.setAttribute("class", "Section");
+    section.setAttribute("class", "Section_");
     section.appendChild(sectionHead);
     section.appendChild(sectionBody);
 

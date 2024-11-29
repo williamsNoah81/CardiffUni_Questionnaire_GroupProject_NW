@@ -1,25 +1,25 @@
 [
     {
         "Heading" : "Overview",
-        "Body" : "Our vision is rooted in the Welsh spirit of community and cooperation. We believe in the power of partnerships to drive meaningful change. Whether it’s working with public entities, private companies, or charitable organizations, our primary goal is to deliver outcomes that matter to the people of Wales.",
+        "Body" : "Our vision is rooted in the Welsh spirit of community and cooperation. We believe in the power of partnerships to...",
         "URL" : "https://www.linkedin.com/pulse/introducing-maven-cymru-our-mission-your-success-maven-cymru-gqgre"
     },
 
     {
         "Heading" : "Data Maturity",
-        "Body" : "Data maturity can be viewed through many different lenses to help you better understand some of the many different themes that contribute to it, for example data availability, analytical capability or even leadership. Commitment to continuous improvement is crucial to maximizing data value.",
+        "Body" : "Data maturity can be viewed through many different lenses to help you better understand some of the...",
         "URL" : "https://www.gov.uk/government/news/introducing-the-government-data-maturity-model"
     },
 
     {
         "Heading" : "Quiz",
         "Body" : "Here, you can take an anonymous quiz that assesses your current level in your business and organization.",
-        "URL" : "https://www.gov.uk/government/news/introducing-the-government-data-maturity-model"
+        "URL" : "/Quiz"
     },
 
     {
-        "Heading" : "Dashboard(Admin only.",
-        "Body" : "You can visit past assessments and reviews concerning them, as well as retake certain quizzes.",
+        "Heading" : "Dashboard(Admin only).",
+        "Body" : "User dashboard for data and settings.",
         "URL" : "/dashboard"
     },
 
@@ -32,6 +32,6 @@
     {
         "Heading" : "Company Team Info",
         "Body" : "More Information about us here.",
-        "URL" : "/"
+        "URL" : "/company_info"
     }
 ]
