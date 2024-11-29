@@ -17,11 +17,16 @@ dashboard_scss = Bundle('scss/dashboard.scss',
                       filters='libsass',
                       output='css/dashboard.css') #Only .css files
 
+Login_scss = Bundle('scss/login_styles.scss',
+                      filters='libsass',
+                      output='css/login.css')
 
 #Company Scss
 assets.register('company_scss', company_scss)
 #User Dashboard Scss
 assets.register('dashboard_scss', dashboard_scss)
+#Login Scss
+assets.register('Login_scss', Login_scss)
 
 
 #App routes

@@ -15,6 +15,12 @@
     {% block page_styles %}
     <!-- <link rel="stylesheet" href="/static/css/log_in_style.css"> -->
     {% endblock %}
+
+    {% block page_styles %}
+    {% assets "Login_scss" %}
+    <link rel="stylesheet" href="{{ ASSET_URL }}">
+    {% endassets %}
+    {% endblock %}
 </head>
 <body>
     <!-- adding the main content of the file -->
