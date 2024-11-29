@@ -1,5 +1,13 @@
+//Global variables
+let mainContent = document.getElementById('mainContent');
+let statsContainer = document.getElementById('statsOverview');
+let userContainer = document.getElementById('userContainer');
+
+//Chart Design Handling:
 function createStatsOverview() {
-    let mainContent = document.getElementById('mainContent');
+    if(userContainer){
+        userContainer.remove();
+    }
     if (!mainContent) {
         mainContent = document.createElement('div');
         mainContent.id = 'mainContent';
@@ -11,13 +19,10 @@ function createStatsOverview() {
         }
     }
 
-    let statsContainer = document.getElementById('statsOverview');
-    if (!statsContainer) {
-        statsContainer = document.createElement('div');
-        statsContainer.id = 'statsOverview';
-        statsContainer.className = 'container mb-5';
-        mainContent.appendChild(statsContainer);
-    }
+    statsContainer = document.createElement('div');
+    statsContainer.id = 'statsOverview';
+    statsContainer.className = 'container mb-5';
+    mainContent.appendChild(statsContainer);
 
     statsContainer.innerHTML = `
         <div class="stats-fade-in">
@@ -26,7 +31,7 @@ function createStatsOverview() {
                 <div class="col-12 col-md-6">
                     <div class="card shadow-sm chart-container">
                         <div class="card-body">
-                            <h5 class="card-title">Vote Distribution</h5>
+                            <h5 class="card-title">Product Distribution</h5>
                             <div style="height: 300px;">
                                 <canvas id="pieChart"></canvas>
                             </div>
@@ -142,7 +147,7 @@ function initializeCharts() {
     });
 }
 
-// Function to update charts with new random data
+// Function to update charts with new random data (experimental)
 function updateCharts() {
     // Update pie chart
     pieChart.data.datasets[0].data = generateRandomData(10, 100, categories.length);
@@ -156,10 +161,201 @@ function updateCharts() {
     barChart.update('active');
 }
 
-// Modified handleGenerateReport function
+// Modified handleGenerateReport function (experimental)
 function handleGenerateReport() {
     // Update the charts with new random data
     updateCharts();
 }
-// Call the function when the document is ready
-document.addEventListener('DOMContentLoaded');
+
+//User Handling
+//Adding users into the table. Deletes charts in order to save some space for User Table
+function handleAddUser(){
+    if(statsContainer){
+        statsContainer.remove();
+    }
+
+    userContainer = document.createElement('div');
+    userContainer.id = 'userContainer';
+    userContainer.className = 'container mb-5';
+
+    const userTable = `
+        <div class="stats-fade-in">
+            <h2 class="mx-auto p-3">User Management</h2>
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">User List</h5>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Company Name</th>
+                                    <th><label id="jobLevel">Job Level</label></th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTableBody">
+                                <!-- Sample user data -->
+                                <tr>
+                                    <td>Maven</td>
+                                    <td>John Doe</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Edit</button>
+                                        <button class="btn btn-sm btn-danger">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    userContainer.innerHTML = userTable;
+    mainContent.appendChild(userContainer);
+}
+
+//Settings Design
+function handleSettings() {
+    // Initialize mainContent if it doesn't exist
+    if (!mainContent) {
+        mainContent = document.createElement('div');
+        mainContent.id = 'mainContent';
+        const footer = document.querySelector('footer');
+        if (footer) {
+            footer.parentNode.insertBefore(mainContent, footer);
+        } else {
+            document.body.appendChild(mainContent);
+        }
+    }
+
+    // Remove other views if they exist
+    if(statsContainer) {
+        statsContainer.remove();
+    }
+    if(userContainer) {
+        userContainer.remove();
+    }
+
+    // Remove existing settings container if it exists
+    const existingSettings = document.getElementById('settingsContainer');
+    if(existingSettings) {
+        existingSettings.remove();
+    }
+
+
+    // Create settings container
+    const settingsContainer = document.createElement('div');
+    settingsContainer.id = 'settingsContainer';
+    settingsContainer.className = 'container mb-5';
+
+    settingsContainer.innerHTML = `
+        <div class="stats-fade-in">
+            <h2 class="mx-auto p-3">System Settings</h2>
+            <div class="row g-4">
+                <!-- General Settings Card -->
+                <div class="col-12 col-lg-6">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">General Settings</h5>
+                            <div class="mb-3">
+                                <label class="form-label">System Language</label>
+                                <select class="form-select">
+                                    <option value="en">English</option>
+                                    <option value="es">Spanish</option>
+                                    <option value="fr">French</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Time Zone</label>
+                                <select class="form-select">
+                                    <option value="UTC">UTC</option>
+                                    <option value="EST">Eastern Time</option>
+                                    <option value="PST">Pacific Time</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"></label>
+                                <div class="form-check form-switch">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Settings Card -->
+                <div class="col-12 col-lg-6">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Payment Settings</h5>
+                            <div class="mb-3">
+                                <label class="form-label">Default Currency</label>
+                                <select class="form-select">
+                                    <option value="USD">USD ($)</option>
+                                    <option value="EUR">EUR (€)</option>
+                                    <option value="GBP">GBP (£)</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Payment Method</label>
+                                <div class="card mb-2">
+                                    <div class="card-body py-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="paymentMethod" id="creditCard" checked>
+                                            <label class="form-check-label" for="creditCard">
+                                                Credit Card
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card mb-2">
+                                    <div class="card-body py-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="paymentMethod" id="paypal">
+                                            <label class="form-check-label" for="paypal">
+                                                PayPal
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-body py-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="paymentMethod" id="bankTransfer">
+                                            <label class="form-check-label" for="bankTransfer">
+                                                Bank Transfer
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Billing Cycle</label>
+                                <select class="form-select">
+                                    <option value="monthly">Monthly</option>
+                                    <option value="quarterly">Quarterly</option>
+                                    <option value="yearly">Yearly</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Save Button -->
+                <div class="col-12 text-end">
+                    <button class="btn btn-primary" onclick="saveSettings()">
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+
+    mainContent.appendChild(settingsContainer);
+}
+
+// Function to handle settings save (to be implemented)
+function saveSettings() {
+    // Add your save logic here
+    alert('Settings saved successfully!');
+}
+
