@@ -1,0 +1,107 @@
+.quiz-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem; }
+  .quiz-container h3 {
+    background-color: #F5F5F5;
+    padding: 1rem 1rem;
+    border-radius: 0.2rem; }
+  .quiz-container .card-header {
+    justify-content: center; }
+  @media (max-width: 768px) {
+    .quiz-container {
+      max-width: 100%;
+      padding: 1rem 0.5rem; }
+      .quiz-container .card-header {
+        padding: 1rem 0.5rem; }
+        .quiz-container .card-header h1 {
+          font-size: 1.2rem;
+          margin: 0; }
+      .quiz-container .card-body {
+        padding: 0.5rem; } }
+@media (max-width: 768px) {
+  .question-text h3 {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    background-color: #F5F5F5;
+    padding: .5rem 1rem;
+    border-radius: 0.2rem; } }
+
+@media (max-width: 768px) {
+  .quiz-options .quiz-choice {
+    margin-bottom: 1rem; }
+    .quiz-options .quiz-choice input[type="radio"] {
+      margin-right: 0.5rem; }
+    .quiz-options .quiz-choice label {
+      font-size: 0.9rem; } }
+
+@media (max-width: 768px) {
+  .progress-container {
+    margin: 1rem 0; }
+    .progress-container .progress-text {
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: 0.5rem; } }
+
+.navigation-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+  justify-content: center; }
+  @media (max-width: 768px) {
+    .navigation-buttons {
+      gap: 0.5rem;
+      padding: 0.5rem; } }
+  @media (max-width: 768px) and (max-width: 480px) {
+    .navigation-buttons {
+      flex-direction: column;
+      gap: 0.75rem; } }
+  .navigation-buttons button {
+    flex: 1;
+    min-width: fit-content;
+    padding: 0.625rem 1.25rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem; }
+    @media (max-width: 768px) {
+      .navigation-buttons button {
+        padding: 0.5rem 1rem; }
+        .navigation-buttons button:active {
+          transform: scale(0.98); } }
+    @media (hover: none) {
+      .navigation-buttons button:hover {
+        transform: none;
+        box-shadow: none; } }
+  .navigation-buttons #prevBtn, .navigation-buttons .previous-button {
+    background-color: blue;
+    color: white; }
+    .navigation-buttons #prevBtn:hover:not(:disabled), .navigation-buttons .previous-button:hover:not(:disabled) {
+      background-color: #0000cc;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+    .navigation-buttons #prevBtn:disabled, .navigation-buttons .previous-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed; }
+  .navigation-buttons #nextBtn, .navigation-buttons .next-button {
+    background-color: green;
+    color: white; }
+    .navigation-buttons #nextBtn:hover, .navigation-buttons .next-button:hover {
+      background-color: #004d00;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+  .navigation-buttons #skipBtn, .navigation-buttons .skip-button {
+    background-color: #d7d7d7; }
+    .navigation-buttons #skipBtn:hover, .navigation-buttons .skip-button:hover {
+      background-color: #bdbdbd;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+  .navigation-buttons #submitBtn, .navigation-buttons .submit-button {
+    background-color: #007bff;
+    color: white; }
+    .navigation-buttons #submitBtn:hover, .navigation-buttons .submit-button:hover {
+      background-color: #0062cc;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }

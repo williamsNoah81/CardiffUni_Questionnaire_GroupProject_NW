@@ -1,0 +1,141 @@
+{# Jinja: Extends the base template, inheriting its structure #}
+{% extends "base.html" %}
+
+{# Jinja: Defines the title block, using a default value if title isn't provided #}
+{% block title %}{{ title|default('Quiz Page') }}{% endblock %}
+
+{# Jinja: Starts the content block that will be inserted into the base template #}
+
+{% block page_styles %}
+{% assets "quiz_scss" %}
+<link rel="stylesheet" href="{{ ASSET_URL }}">
+{% endassets %}
+{% endblock %}
+
+
+{% block content %}
+<section class="quiz-container">
+    {# Bootstrap: Card component for content organization #}
+    <div class="card">
+        {# Bootstrap: Card header section #}
+        <div class="card-header">
+            {# Bootstrap: h2 size with mb-0 to remove bottom margin #}
+            <h1 class="h2 mb-0">
+                {# Jinja: Display quiz title with a default fallback #}
+                {{ quiz_title|default('Welcome to the Quiz') }}
+            </h1>
+        </div>
+
+        {# Bootstrap: Card body section #}
+        <div class="card-body">
+            {# Jinja: Conditional rendering of quiz description #}
+            {% if quiz_description %}
+            {# Bootstrap: Lead text for prominent paragraphs #}
+            <p class="lead">{{ quiz_description }}</p>
+            {% endif %}
+
+            <form method="POST" action="" id="quizForm">
+                {# Bootstrap: Progress bar container with margin bottom #}
+                <section class="progress-container mb-4">
+                    {# Bootstrap: Progress bar component #}
+                    <div class="progress">
+                        <div class="progress-bar progress-indicator" role="progressbar"></div>
+                    </div>
+                    {# Bootstrap: Text alignment and margin top #}
+                    <div class="progress-text text-center mt-2">
+                        Question <span id="currentQuestion">1</span> of
+                        {# Jinja: Display total number of questions using length filter #}
+                        {{ questions|length }}
+                    </div>
+                </section>
+
+                {# Jinja: Loop through questions array #}
+                {% for question in questions %}
+                <section class="question-slide" id="question{{ loop.index }}" {% if not loop.first %}style="display: none"{% endif %}>
+                         <!-- Jinja: Hide all questions except first using loop.first -->
+                    {# Bootstrap: Margin bottom spacing #}
+                    <div class="question-text mb-3">
+                        {# Bootstrap: h5 sizing for question text #}
+                        <h3 class="h4 mb-3">Question {{ loop.index }}: {{ question.text }}</h3>
+                    </div>
+                    <div class="quiz-options">
+                        {# Jinja: Conditional check for question type #}
+                        {% if question.type == 'multiple_choice' %}
+                        {# Jinja: Loop through question options #}
+                        {% for option in question.options %}
+                        {# Bootstrap: Form check container with margin bottom #}
+                        <div class="quiz-choice form-check mb-2">
+                            {# Bootstrap: Form check input styling #}
+                            <input type="radio"
+                                   class="form-check-input"
+                                   name="question_{{ question.id }}"
+                                   id="q{{ question.id }}_{{ loop.index }}"
+                                   value="{{ option.value }}">
+                            {# Bootstrap: Form check label styling #}
+                            <label class="form-check-label"
+                                   for="q{{ question.id }}_{{ loop.index }}">
+                                {{ option.text }}
+                            </label>
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+                    </div>
+                </section>
+                {% endfor %}
+
+                <div class="navigation-buttons">
+                    <button type="button"
+                            id="skipBtn"
+                            class="skip-button"
+                            onclick="skipQuestion()">
+                        Skip
+                    </button>
+                    <button type="button"
+                            id="prevBtn"
+                            class="previous-button"
+                            onclick="previousQuestion()"
+                            disabled>
+                        Previous
+                    </button>
+                    <button type="button"
+                            id="nextBtn"
+                            class="next-button"
+                            onclick="nextQuestion()">
+                        Next
+                    </button>
+                    {# Jinja: Conditional rendering of submit button if questions exist #}
+                    {% if questions|length > 0 %}
+                    <button type="submit"
+                            id="submitBtn"
+                            class="submit-button"
+                            style="display: none;">
+                        Submit Quiz
+                    </button>
+                    {% endif %}
+                </div>
+            </form>
+
+            {# Bootstrap: Alert components for messages #}
+            {% if error %}
+            {# Bootstrap: Danger alert with top margin #}
+            <div class="alert alert-danger mt-3" role="alert">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            {% if success_message %}
+            {# Bootstrap: Success alert with top margin #}
+            <div class="alert alert-success mt-3" role="alert">
+                {{ success_message }}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{# Jinja: Block for additional JavaScript #}
+{% block extra_js %}
+{# Jinja: url_for function generates URL for static file #}
+<script src="{{ url_for('static', filename='js/quiz-navigation.js') }}"></script>
+{% endblock %}
