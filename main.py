@@ -33,6 +33,7 @@ assets.register('dashboard_scss', dashboard_scss)
 #Quiz Scss
 assets.register('quiz_scss', quiz_scss)
 
+
 #App routes
 @app.route('/company_info')
 def company_info():
@@ -67,9 +68,9 @@ def quiz_redirect():
                            title=data['title'],
                            quiz_title=data['quiz_title'],
                            quiz_description=data['quiz_description'],
-
                            # To add Questions for a quiz, refer to corresponding JSON file
                            questions=data['questions']
                            )
 if __name__ == '__main__':
     app.run(debug=True)
+
