@@ -1,7 +1,6 @@
 @import "company_info_styles.css";
 
 .Homepage  {
-
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
 }
 
@@ -20,7 +19,7 @@
     font-size: xx-large;
 }
 
-.Section {
+.Section_ {
     padding-top: 5%;
     padding-bottom: 5%;
     padding-left: 7%;
@@ -38,21 +37,21 @@
     text-align: left;
 }
 
-.Section:hover p{
+.Section_:hover p{
     font-size: large;
 }
 
-.Section_Heading {
+.SectionHeading {
     text-decoration-line: underline;
     text-decoration-color: black;
 }
 
-.Section_Body {
+.SectionBody {
     font-style: italic;
     word-break: break-all;
 }
 
-.Section img {
+.Section_ img {
     width: 50px;
     float: right;
 }
