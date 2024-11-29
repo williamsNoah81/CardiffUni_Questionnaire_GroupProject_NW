@@ -18,7 +18,7 @@
     },
 
     {
-        "Heading" : "Dashboard(Admin only).",
+        "Heading" : "Dashboard (Admin only)",
         "Body" : "User dashboard for data and settings.",
         "URL" : "/dashboard"
     },
