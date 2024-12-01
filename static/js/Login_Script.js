@@ -1,22 +1,43 @@
-// document.addEventListener("DOMContentLoaded", () => {
-//     const sel = document.getElementById("selectForm")
-//     sel.addEventListener("click", function() {changeForm()})
-//         }
-//     );
+document.addEventListener("DOMContentLoaded", () => {
+    //taken from bootstrap docs
+    //selects all forms that have been given needs-validattion in the class
+    const forms = document.querySelectorAll(".needs-validation")
+
+    //loops through all forms needing validation and makes sure that they do not
+    //submit so that the bootstrap styling for validation shows
+    Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+          if (!form.checkValidity()) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+          form.classList.add('was-validated')
+        }, false)
+    })
+})
 
 function changeForm(){
-    console.log("yes")
-    const selectForm = document.getElementById("selectForm")
-    const LogIn = document.getElementById("LogIn")
-    const SignUp = document.getElementById("SignUp")
+    //gets the required elements as well as the value of the selected form
+    const LogIn = document.getElementById("LogInHide");
+    const SignUp = document.getElementById("SignUpHide");
+    const Input = document.forms["Select"]["selectForm"].value;
 
-    if (selectForm.ariaSelected == "Log in") {
-        LogIn.style.display = "block"
-        SignUp.style.display = "none"
+    //changes which form is shown based on which one was selected from the drop down 
+    if (Input == 0) {
+        SignUp.setAttribute("hidden", "True");
+        LogIn.removeAttribute("hidden");
     }
-    else if (selectForm.ariaSelected == "Sign Up") {
-        LogIn.style.display = "none"
-        SignUp.style.display = "block"
+    else if (Input == 1) {
+        LogIn.setAttribute("hidden", "True");
+        SignUp.removeAttribute("hidden")
     }
+}
 
+function saveLogIn(){
+    const Username = document.forms["SignUp"]["companyNameSignUp"];
+    const Password = document.forms["SignUp"]["passwordSignUp"];
+    const PasswordConfirm = document.forms["SignUp"]["passwordConfirm"];
+    if (Password == PasswordConfirm){
+
+    }
 }

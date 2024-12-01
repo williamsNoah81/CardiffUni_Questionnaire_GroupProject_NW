@@ -13,10 +13,6 @@
 
     <!-- adding my stylesheet -->
     {% block page_styles %}
-    <!-- <link rel="stylesheet" href="/static/css/log_in_style.css"> -->
-    {% endblock %}
-
-    {% block page_styles %}
     {% assets "Login_scss" %}
     <link rel="stylesheet" href="{{ ASSET_URL }}">
     {% endassets %}
@@ -26,48 +22,70 @@
     <!-- adding the main content of the file -->
     {% block content %}
     <section class = "login_signup_form">
-      <form id = "Select">
+      <form id = "Select" class = "selectForm">
         <select class="form-select" aria-label="Select form" ID = "selectForm">
             <option selected value = "0">Log in</option>
             <option value = "1">Sign up</option>
         </select>
-        <button type="submit" class="btn btn-secondary" onclick = changeForm()>Select</button>
+
+        <button type="button" class="btn btn-success" onclick = changeForm()>Select</button>
       </form>
         
-        <!-- Log in form -->
-        <form id = "LogIn" class = "LogIn">
+      <!-- Log in form -->
+      <div ID = "LogInHide" class = "LogIn">
+        <form id = "LogIn" class="row g-3 needs-validation" novalidate>
           <div class="mb-3" id = "LogIn">
             <label for="companyName" class="form-label">Name of Company</label>
-            <input type="text" class="form-control" id="companyNameLogIn" aria-describedby="nameText">
-            <div id="nameText" class="form-text">Input company name.</div>
+            <input required type="text" class="form-control" id="companyNameLogIn">
           </div>
+
           <div class="mb-3">
             <label for="password" class="form-label">Password</label>
-            <input type="password" class="form-control" id="passwordLogIn" aria-describedby="passwordText">
+            <input required type="password" class="form-control" id="passwordLogIn" aria-describedby="passwordText">
           </div>
+
+          <!-- stores info temporaily and checks against created details  -->
           <button type="submit" class="btn btn-primary">Submit</button>
         </form>
+      </div>
         
-        <!-- Sign Up form -->
-        <form id = "SignUp" class = "SignUp">
-          <div class="mb-3">
+      <!-- Sign Up form -->
+      <div hidden ID = "SignUpHide" class = "SignUp">
+        <form id = "SignUp" class="row g-3 needs-validation" novalidate>
+          <div class="mb-3">              
             <label for="companyName" class="form-label">Name of Company</label>
-            <input type="text" class="form-control" id="companyNameSignUp" aria-describedby="nameText">
-            <div id="nameText" class="form-text">This will act as your username, make sure all employees know this.</div>
+            <input required type="text" class="form-control" id="companyNameSignUp" aria-describedby="nameText">
+            <div id="nameText" class="form-text">This will act as your username</div>
           </div>
+
           <div class="mb-3">
             <label for="password" class="form-label">Password</label>
-            <input type="password" class="form-control" id="passwordSignUp" aria-describedby="passwordText">
-            <div id="passwordText" class="form-text">This will be used by all employees to access the system.</div>
+            <input required type="password" class="form-control" id="passwordSignUp" aria-describedby="passwordText">
+            <div id="passwordText" class="form-text">Do not share this password with anyone</div>
           </div>
+
           <div class="mb-3">
             <label for="passwordConfirm" class="form-label">Confirm Password</label>
-            <input type="password" class="form-control" id="passwordConfirm" aria-describedby="passwordCText">
+            <input required type="password" class="form-control" id="passwordConfirm" aria-describedby="passwordCText">
             <div id="passwordCText" class="form-text">Make sure that passwords match.</div>
           </div>
-          <button type="submit" class="btn btn-primary">Submit</button>
+
+          <div class="col-12">
+            <div class="form-check">
+              <input required class="form-check-input" type="checkbox" value="" id="invalidCheck">
+              <label class="form-check-label" for="invalidCheck">
+                Agree to terms and conditions
+              </label>
+              <div class="invalid-feedback">
+                You must agree before submitting.
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" onclick = saveLogIn>Submit</button>
         </form>
-      </section>
+      </div>
+    </section>
     {% endblock %}
     {% block extra_js %}
     <script src = "/static/js/Login_Script.js "></script>

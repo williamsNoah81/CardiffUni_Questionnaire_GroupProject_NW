@@ -1,0 +1,21 @@
+.login_signup_form {
+  padding: 30px; }
+  .login_signup_form .mb-3 {
+    padding: 10px; }
+  .login_signup_form .form-control {
+    width: 85%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+  .login_signup_form button {
+    margin-top: 5px;
+    width: fit-content; }
+
+.LogIn .SignUp {
+  display: block !important; }
+
+.selectForm {
+  padding-bottom: 3%; }
+  .selectForm select {
+    width: 90%; }
+  .selectForm button {
+    float: right;
+    margin-right: 10%; }
