@@ -12,7 +12,6 @@
 {% endassets %}
 {% endblock %}
 
-
 {% block content %}
 <section class="quiz-container">
     {# Bootstrap: Card component for content organization #}
@@ -34,7 +33,7 @@
             <p class="lead">{{ quiz_description }}</p>
             {% endif %}
 
-            <form method="POST" action="" id="quizForm">
+            <form method="POST" action="/submit_quiz" id="quizForm">
                 {# Bootstrap: Progress bar container with margin bottom #}
                 <section class="progress-container mb-4">
                     {# Bootstrap: Progress bar component #}
@@ -52,33 +51,22 @@
                 {# Jinja: Loop through questions array #}
                 {% for question in questions %}
                 <section class="question-slide" id="question{{ loop.index }}" {% if not loop.first %}style="display: none"{% endif %}>
-                         <!-- Jinja: Hide all questions except first using loop.first -->
-                    {# Bootstrap: Margin bottom spacing #}
                     <div class="question-text mb-3">
-                        {# Bootstrap: h5 sizing for question text #}
-                        <h3 class="h4 mb-3">Question {{ loop.index }}: {{ question.text }}</h3>
+                        <h3 class="h4 mb-3">Question {{ loop.index }}: {{ question['question_text'] }}</h3>
                     </div>
-                    <div class="quiz-options">
-                        {# Jinja: Conditional check for question type #}
-                        {% if question.type == 'multiple_choice' %}
-                        {# Jinja: Loop through question options #}
-                        {% for option in question.options %}
-                        {# Bootstrap: Form check container with margin bottom #}
-                        <div class="quiz-choice form-check mb-2">
-                            {# Bootstrap: Form check input styling #}
-                            <input type="radio"
-                                   class="form-check-input"
-                                   name="question_{{ question.id }}"
-                                   id="q{{ question.id }}_{{ loop.index }}"
-                                   value="{{ option.value }}">
-                            {# Bootstrap: Form check label styling #}
-                            <label class="form-check-label"
-                                   for="q{{ question.id }}_{{ loop.index }}">
-                                {{ option.text }}
+                    <div class="options-container">
+                        {% for option in question['options'].split(',') %}
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="question{{ question['question_id'] }}"
+                                   id="q{{ question['question_id'] }}option{{ loop.index }}"
+                                   value="{{ ['a', 'b', 'c', 'd'][loop.index0] }}">
+                            <label class="form-check-label" for="q{{ question['question_id'] }}option{{ loop.index }}">
+                                {{ option.strip() }}
                             </label>
                         </div>
                         {% endfor %}
-                        {% endif %}
                     </div>
                 </section>
                 {% endfor %}
@@ -132,6 +120,23 @@
         </div>
     </div>
 </section>
+
+{# Results section #}
+{% if total_score is defined %}
+<section class="results-container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="h4 mb-0">Quiz Results</h3>
+        </div>
+        <div class="card-body">
+            <div class="total-score mb-4">
+                <h4>Total Score: {{ total_score }}</h4>
+                <p>Level: {{ get_maturity_level(total_score, max_possible_score) }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
 {% endblock %}
 
 {# Jinja: Block for additional JavaScript #}

@@ -1,40 +1,111 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 from flask_assets import Environment, Bundle
 import json
+import sqlite3
 
 app = Flask(__name__,
             static_url_path='/static',
             static_folder='static',
             template_folder='Templates'
             )
-#Building the environment for flask assets
+
+# Building the environment for flask assets
 assets = Environment(app)
 
-#Company and info Scss
+# SCSS Bundles
 company_scss = Bundle('scss/company_info_styles.scss',
-              filters='libsass',
-              output='css/company_info_styles.css') #Only .css files
-
-#User Dashboard Scss
-dashboard_scss = Bundle('scss/dashboard.scss',
                       filters='libsass',
-                      output='css/dashboard.css') #Only .css files
+                      output='css/company_info_styles.css')
 
-#Quiz Scss
-quiz_scss = Bundle('scss/quiz.scss',
+dashboard_scss = Bundle('scss/dashboard.scss',
                         filters='libsass',
-                        output='css/quiz.css') #Only .css files
+                        output='css/dashboard.css')
 
+quiz_scss = Bundle('scss/quiz.scss',
+                   filters='libsass',
+                   output='css/quiz.css')
 
-#Company Scss
+# Register assets
 assets.register('company_scss', company_scss)
-#User Dashboard Scss
 assets.register('dashboard_scss', dashboard_scss)
-#Quiz Scss
 assets.register('quiz_scss', quiz_scss)
 
+# Quiz related functions
+def get_option_weights():
+    try:
+        conn = sqlite3.connect('database.db')
+        cursor = conn.cursor()
+        cursor.execute("SELECT option_value, weight FROM option_weights")
+        weights = dict(cursor.fetchall())
+        conn.close()
+        return weights
+    except sqlite3.Error as e:
+        print(f"Database error: {e}")
+        return {'a': 1, 'b': 2, 'c': 3, 'd': 4}  # Default weights if DB fails
 
-#App routes
+OPTION_WEIGHTS = get_option_weights()
+
+def calculate_question_weight(option_value):
+    return OPTION_WEIGHTS.get(option_value, 0)
+
+def get_quiz_data():
+    try:
+        conn = sqlite3.connect('database.db')
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+
+        cursor.execute("SELECT * FROM quizzes WHERE quiz_id = 1")
+        quiz = dict(cursor.fetchone())
+
+        cursor.execute("""
+            SELECT q.*, p.pillar_name, GROUP_CONCAT(qo.option_text) as options
+            FROM questions q
+            JOIN pillars p ON q.pillar_id = p.pillar_id
+            JOIN question_options qo ON q.question_id = qo.question_id
+            GROUP BY q.question_id
+            ORDER BY q.question_order
+        """)
+        questions = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+
+        return {
+            'title': quiz['title'],
+            'quiz_title': quiz['quiz_title'],
+            'quiz_description': quiz['quiz_description'],
+            'questions': questions
+        }
+    except sqlite3.Error as e:
+        print(f"Database error: {e}")
+        return {'title': 'Error', 'quiz_title': 'Error loading quiz', 'quiz_description': 'Please try again later', 'questions': []}
+
+def calculate_pillar_score(pillar_id, answers):
+    try:
+        pillar_score = 0
+        conn = sqlite3.connect('database.db')
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT question_id 
+            FROM questions 
+            WHERE pillar_id = ?
+        """, (pillar_id,))
+        pillar_questions = cursor.fetchall()
+
+        for question in pillar_questions:
+            question_id = str(question[0])
+            if question_id in answers:
+                pillar_score += calculate_question_weight(answers[question_id])
+
+        conn.close()
+        return pillar_score
+    except sqlite3.Error as e:
+        print(f"Database error: {e}")
+        return 0
+
+# Routes
+@app.route('/')
+def Homepage():
+    return render_template('Homepage.html')
+
 @app.route('/company_info')
 def company_info():
     return render_template("company_info.html")
@@ -42,35 +113,82 @@ def company_info():
 @app.route('/dashboard')
 def dashboard():
     return render_template("user_dashboard.html")
-    
-@app.route('/')
-def Homepage():
-    return render_template('Homepage.html')
 
 @app.route('/FAQ')
 def FAQ():
     return render_template('FAQ.html')
 
-
 @app.route('/Quiz')
 def quiz_redirect():
-    """
-    This function is used for redirecting the user to the quiz html file, makes the values for the jinja template
-    question section to load such as title, quiz title, etc.
-    :return: Quiz html page
-    """
-    # Using with statement for proper file handling
-    with open('static/quiz_questions.json') as f:
-        data = json.load(f)
+    data = get_quiz_data()
+    return render_template('quiz.html', **data)
 
-    # Pass all the necessary data to the template
-    return render_template('quiz.html',
-                           title=data['title'],
-                           quiz_title=data['quiz_title'],
-                           quiz_description=data['quiz_description'],
-                           # To add Questions for a quiz, refer to corresponding JSON file
-                           questions=data['questions']
-                           )
+@app.route('/submit_quiz', methods=['POST'])
+def submit_quiz():
+    try:
+        total_score = 0
+        answers = request.form
+
+        # Connect to database to get weights
+        conn = sqlite3.connect('database.db')
+        cursor = conn.cursor()
+
+        for question_id, selected_option in answers.items():
+            if question_id.startswith('question'):
+                # Extract the numeric question_id from the form field name
+                q_id = question_id.replace('question', '')
+
+                # Get weight for the selected option
+                cursor.execute("""
+                    SELECT weight 
+                    FROM question_options 
+                    WHERE question_id = ? AND option_value = ?
+                """, (q_id, selected_option))
+
+                result = cursor.fetchone()
+                if result:
+                    total_score += result[0]
+
+        # Get total number of questions for max score calculation
+        cursor.execute("SELECT COUNT(DISTINCT question_id) FROM question_options")
+        num_questions = cursor.fetchone()[0]
+
+        # Maximum weight is 4 per question based on your data
+        max_possible_score = num_questions * 4
+
+        conn.close()
+
+        # Get quiz data
+        quiz_data = get_quiz_data()
+
+        # Add score data
+        quiz_data.update({
+            'total_score': total_score,
+            'max_possible_score': max_possible_score,
+            'get_maturity_level': get_maturity_level  # Pass the function to template
+        })
+
+        return render_template('quiz.html', **quiz_data)
+
+    except Exception as e:
+        print(f"Error processing quiz submission: {e}")
+        return render_template('quiz.html',
+                               error="An error occurred while processing your submission. Please try again.",
+                               **get_quiz_data())
+
+def get_maturity_level(score, max_possible_score):
+    try:
+        percentage = (score / max_possible_score) * 100
+        if percentage >= 75:
+            return "Advanced"
+        elif percentage >= 50:
+            return "Intermediate"
+        elif percentage >= 25:
+            return "Basic"
+        else:
+            return "Initial"
+    except ZeroDivisionError:
+        return "Unable to calculate"
+
 if __name__ == '__main__':
     app.run(debug=True)
-
