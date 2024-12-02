@@ -217,3 +217,31 @@ p {
       background-color: #0062cc;
       transform: translateY(-2px);
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+
+.i_avatar {
+  padding-top: 1%;
+  padding-bottom: 1%;
+  padding-left: 2%;
+  padding-right: 2%;
+  margin-top: 2%;
+  margin-bottom: auto;
+  margin-left: auto;
+  margin-right: auto; }
+  .i_avatar img {
+    height: 150px; }
+  .i_avatar .i_text {
+    width: 65%;
+    border: solid 5px black;
+    border-radius: 20px;
+    display: inline-block;
+    background-color: white;
+    text-align: left;
+    font-style: italic;
+    word-break: break-all;
+    animation: running 5s infinite; }
+
+@keyframes running {
+  from {
+    left: 0px; }
+  to {
+    left: 100px; } }
