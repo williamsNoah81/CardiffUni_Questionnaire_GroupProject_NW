@@ -1,5 +1,6 @@
 from flask import Flask, render_template
 from flask_assets import Environment, Bundle
+import sqlite3
 
 app = Flask(__name__,
             static_url_path='/static',
@@ -49,6 +50,21 @@ def FAQ():
 @app.route('/Login')
 def Login():
     return render_template("log_in.html")
+
+# @app.route('/SaveLogin' methods = ["POST"])
+# def SaveLogin():
+#     compName = request.form.get("companyNameSignUp", default = "Error")
+#     password = request.form.get("PasswordSignUp", default = "Error")
+    
+#     conn = sqlite3.connect("database.db")
+#     cur = conn.cursor()
+# 	cur.execute(
+#         "INSERT INTO __ ('companyName', 'password', 'companyCode')"
+#         (compName, password, code)
+#     )
+#     conn.commit()
+#     conn.close()
+    
 
 if __name__ == '__main__':
     app.run(debug=True)
