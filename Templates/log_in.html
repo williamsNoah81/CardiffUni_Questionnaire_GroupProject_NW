@@ -36,7 +36,7 @@
         <form id = "LogIn" class="row g-3 needs-validation" novalidate>
           <div class="mb-3" id = "LogIn">
             <label for="companyName" class="form-label">Name of Company</label>
-            <input required type="text" class="form-control" id="companyNameLogIn">
+            <input required type="text" class="form-control" id="companyNameLogIn" >
           </div>
 
           <div class="mb-3">
@@ -59,15 +59,17 @@
           </div>
 
           <div class="mb-3">
-            <label for="password" class="form-label">Password</label>
+            <label for="passwordSignUp" class="form-label">Password</label>
             <input required type="password" class="form-control" id="passwordSignUp" aria-describedby="passwordText">
             <div id="passwordText" class="form-text">Do not share this password with anyone</div>
           </div>
 
           <div class="mb-3">
             <label for="passwordConfirm" class="form-label">Confirm Password</label>
-            <input required type="password" class="form-control" id="passwordConfirm" aria-describedby="passwordCText">
-            <div id="passwordCText" class="form-text">Make sure that passwords match.</div>
+            <input required type="password" class="form-control" id="passwordConfirm" oninput = validCheck()>
+            <div class="invalid-feedback" id = "confirmInvalid">
+              Please confirm password
+            </div>
           </div>
 
           <div class="col-12">
@@ -82,7 +84,7 @@
             </div>
           </div>
 
-          <button type="submit" class="btn btn-primary" onclick = saveLogIn>Submit</button>
+          <button type="submit" class="btn btn-primary" >Submit</button>
         </form>
       </div>
     </section>
