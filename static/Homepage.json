@@ -19,7 +19,7 @@
 
     {
         "Heading" : "Dashboard (Admin only)",
-        "Body" : "User dashboard for data and settings.",
+        "Body" : "User dashboard for data and settings. Can only be accessed by Admin.",
         "URL" : "/dashboard"
     },
 

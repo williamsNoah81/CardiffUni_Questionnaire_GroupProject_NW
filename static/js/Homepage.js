@@ -1,7 +1,7 @@
 /// Sets the JSON file to be fetched and sent to the 
 /// website function.
 function fetchJSON() {
-    fetch("/static/js/Homepage.json")
+    fetch("/static/Homepage.json")
         .then((res) => {
             if (!res.ok) {
                 throw new Error
