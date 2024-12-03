@@ -66,6 +66,10 @@ def FAQ():
 def login():
     return render_template("log_in.html")
 
+@app.route('/Code')
+def enterCode():
+    return render_template('enter_code.html')
+
 @app.route('/Login/Signup', methods = ["POST", "GET"] )
 def saveLogin():
     if request.method == "GET":
@@ -74,14 +78,31 @@ def saveLogin():
         compName = request.form.get("companyNameSignup", default = "Error")
         password = request.form.get("passwordSignup", default = "Error")
 
-        code = ""
-        currentChar = 0
-        for i in range(0,6):
-            if random.randint(0,1) == 0:
-                currentChar = random.choice(string.ascii_letters)
-            else:
-                currentChar = str(random.randint(0,9))
-            code = code + currentChar
+        try:
+            conn = sqlite3.connect("database.db")
+            cur = conn.cursor()
+            cur.execute("SELECT CompanyCode FROM CompanyLogin")
+            codes = cur.fetchall()
+        except:
+            print("there was an error")
+        finally:
+            conn.close()
+
+        validCode = False
+        while not validCode:
+            code = ""
+            currentChar = 0
+            for i in range(0,6):
+                if random.randint(0,1) == 0:
+                    currentChar = random.choice(string.ascii_letters)
+                else:
+                    currentChar = str(random.randint(0,9))
+                code = code + currentChar
+
+            validCode = True
+            for value in codes:
+                if value == code:
+                    validCode = False
 
         try:
             conn = sqlite3.connect("database.db")
@@ -99,6 +120,22 @@ def saveLogin():
         finally:
             conn.close()
             return msg
+
+@app.route('/Login/Check', methods = ["POST"] )
+def checkLogin():
+
+    compName = request.form.get("companyNameLogin", default = "Error")
+    password = request.form.get("passwordLogin", default = "Error")
+
+    try:
+        conn = sqlite3.connect("database.db")
+        cur = conn.cursor()
+        cur.execute("SELECT CompanyID, CompanyName FROM CompanyLogin")
+        Names = cur.fetchall()
+    except:
+        print("there was an error")
+    finally:
+        conn.close()
 
 
 @app.route('/Quiz')

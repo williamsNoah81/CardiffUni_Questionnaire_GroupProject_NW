@@ -21,6 +21,7 @@
 <body>
     <!-- adding the main content of the file -->
     {% block content %}
+    <a href="/Code"><button class = "btn btn-success" >I am not the admin</button></a>
     <section class = "login_signup_form">
       <form id = "Select" class = "selectForm">
         <select class="form-select" aria-label="Select form" ID = "selectForm">
@@ -32,16 +33,16 @@
       </form>
         
       <!-- Log in form -->
-      <div ID = "LogInHide" class = "LogIn">
-        <form id = "LogIn" class="row g-3 needs-validation" novalidate>
+      <div ID = "LogInHide" class = "LogIn" action = "Login/Check">
+        <form id = "LogIn" method = "POST" class="row g-3 needs-validation" novalidate>
           <div class="mb-3" id = "LogIn">
             <label for="companyName" class="form-label">Name of Company</label>
-            <input required type="text" class="form-control" id="companyNameLogIn" >
+            <input name = "companyNameLogin" required type="text" class="form-control" id="companyNameLogIn" >
           </div>
 
           <div class="mb-3">
             <label for="password" class="form-label">Password</label>
-            <input required type="password" class="form-control" id="passwordLogIn" aria-describedby="passwordText">
+            <input name = "passwordLogin" required type="password" class="form-control" id="passwordLogIn" aria-describedby="passwordText">
           </div>
 
           <!-- stores info temporaily and checks against created details  -->
@@ -54,7 +55,7 @@
         <form id = "SignUp" action = "/Login/Signup" method = "POST" class="row g-3 needs-validation" novalidate>
           <div class="mb-3">              
             <label for="companyName" class="form-label">Name of Company</label>
-            <input name = "companyNameSignup"required type="text" class="form-control" id="companyNameSignUp" aria-describedby="nameText">
+            <input name = "companyNameSignup" required type="text" class="form-control" id="companyNameSignUp" aria-describedby="nameText">
             <div id="nameText" class="form-text">This will act as your username</div>
           </div>
 
