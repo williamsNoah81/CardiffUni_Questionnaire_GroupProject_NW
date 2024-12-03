@@ -51,16 +51,16 @@
         
       <!-- Sign Up form -->
       <div hidden ID = "SignUpHide" class = "SignUp">
-        <form id = "SignUp" method = "POST" class="row g-3 needs-validation" novalidate>
+        <form id = "SignUp" action = "/Login/Signup" method = "POST" class="row g-3 needs-validation" novalidate>
           <div class="mb-3">              
             <label for="companyName" class="form-label">Name of Company</label>
-            <input required type="text" class="form-control" id="companyNameSignUp" aria-describedby="nameText">
+            <input name = "companyNameSignup"required type="text" class="form-control" id="companyNameSignUp" aria-describedby="nameText">
             <div id="nameText" class="form-text">This will act as your username</div>
           </div>
 
           <div class="mb-3">
             <label for="passwordSignUp" class="form-label">Password</label>
-            <input required type="password" class="form-control" id="passwordSignUp" aria-describedby="passwordText">
+            <input name = "passwordSignup" required type="password" class="form-control" id="passwordSignUp" aria-describedby="passwordText">
             <div id="passwordText" class="form-text">Do not share this password with anyone</div>
           </div>
 
@@ -85,6 +85,7 @@
           </div>
 
           <button type="submit" class="btn btn-primary" >Submit</button>
+          
         </form>
       </div>
     </section>

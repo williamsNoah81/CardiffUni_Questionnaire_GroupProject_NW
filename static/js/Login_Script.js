@@ -46,21 +46,12 @@ function validCheck(){
     const Password = document.forms["SignUp"]["passwordSignUp"];
     const PasswordConfirm = document.forms["SignUp"]["passwordConfirm"];
     if (Password.value === PasswordConfirm.value){
-        saveLogIn();
         PasswordConfirm.setCustomValidity("");
     }
     else {
         PasswordConfirm.setCustomValidity("Passwords do not match");
         const Msg = document.getElementById("confirmInvalid");
-        Msg.innerHTML = PasswordConfirm.validationMessage
+        Msg.innerHTML = PasswordConfirm.validationMessage;
     }
 }
 
-function saveLogIn(){
-    const Username = document.forms["SignUp"]["companyNameSignUp"];
-    const Password = document.forms["SignUp"]["passwordSignUp"];
-    const PasswordConfirm = document.forms["SignUp"]["passwordConfirm"];
-
-    
-    
-}

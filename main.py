@@ -1,7 +1,9 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, redirect, request
 from flask_assets import Environment, Bundle
 import json
 import sqlite3
+import random
+import string
 
 app = Flask(__name__,
             static_url_path='/static',
@@ -31,7 +33,6 @@ quiz_scss = Bundle('scss/quiz.scss',
                         output='css/quiz.css') #Only .css files
 
 
-
 #Company Scss
 assets.register('company_scss', company_scss)
 #User Dashboard Scss
@@ -42,7 +43,6 @@ assets.register('Login_scss', Login_scss)
 
 #Quiz Scss
 assets.register('quiz_scss', quiz_scss)
-
 
 
 #App routes
@@ -62,23 +62,43 @@ def Homepage():
 def FAQ():
     return render_template('FAQ.html')
 
-@app.route('/Login')
-def Login():
+@app.route('/Login', methods = ["GET"] )
+def login():
     return render_template("log_in.html")
 
-# @app.route('/SaveLogin' methods = ["POST"])
-# def SaveLogin():
-#     compName = request.form.get("companyNameSignUp", default = "Error")
-#     password = request.form.get("PasswordSignUp", default = "Error")
-    
-#     conn = sqlite3.connect("database.db")
-#     cur = conn.cursor()
-# 	cur.execute(
-#         "INSERT INTO __ ('companyName', 'password', 'companyCode')"
-#         (compName, password, code)
-#     )
-#     conn.commit()
-#     conn.close()
+@app.route('/Login/Signup', methods = ["POST", "GET"] )
+def saveLogin():
+    if request.method == "GET":
+        return render_template("log_in.html")
+    else:
+        compName = request.form.get("companyNameSignup", default = "Error")
+        password = request.form.get("passwordSignup", default = "Error")
+
+        code = ""
+        currentChar = 0
+        for i in range(0,6):
+            if random.randint(0,1) == 0:
+                currentChar = random.choice(string.ascii_letters)
+            else:
+                currentChar = str(random.randint(0,9))
+            code = code + currentChar
+
+        try:
+            conn = sqlite3.connect("database.db")
+            cur = conn.cursor()
+            cur.execute(
+                "INSERT INTO CompanyLogin ('CompanyName', 'Password', 'CompanyCode') VALUES(?,?,?)",
+                (compName, password, code)
+            )
+            conn.commit()
+            msg = "Details saved"
+            return redirect("/")
+        except Exception as e:
+            conn.rollback()
+            msg = "Error in creating account"
+        finally:
+            conn.close()
+            return msg
 
 
 @app.route('/Quiz')
@@ -102,4 +122,3 @@ def quiz_redirect():
                            )
 if __name__ == '__main__':
     app.run(debug=True)
-
