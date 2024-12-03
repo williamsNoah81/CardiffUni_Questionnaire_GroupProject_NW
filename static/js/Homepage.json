@@ -1,7 +1,7 @@
 [
     {
         "Heading" : "Overview",
-        "Body" : "Our vision is rooted in the Welsh spirit of community and cooperation. We believe in the power of partnerships to...",
+        "Body" : "Our vision is rooted in the Welsh spirit of community and cooperation. We believe in the power of...",
         "URL" : "https://www.linkedin.com/pulse/introducing-maven-cymru-our-mission-your-success-maven-cymru-gqgre"
     },
 
@@ -19,7 +19,7 @@
 
     {
         "Heading" : "Dashboard (Admin only)",
-        "Body" : "User dashboard for data and settings.",
+        "Body" : "User dashboard for data and settings. Can be accessed by Admins only.",
         "URL" : "/dashboard"
     },
 
