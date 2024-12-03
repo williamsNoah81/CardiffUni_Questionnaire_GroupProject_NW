@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ title|default('Quiz Page') }}{% endblock %}
+
+{% block page_styles %}
+<link href="{{ url_for('static', filename='css/quiz_results.css') }}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+{% if total_score is defined %}
+<div id="results-container" class="section results-container">
+    <div class="card">
+        <div id="results-header" class="card-header">
+            <h3 id="quiz-results" class="mb-0">Quiz Results</h3>
+        </div>
+        <div id="results-total" class="card-body">
+            <div class="total-score mb-4">
+                <h4 id="total-score-value" data-score="{{ total_score }}">Total Score: {{ total_score }}</h4>
+                <p id="max-score-value" data-score="{{ max_possible_score }}">Maximum Score: {{ max_possible_score }}</p>
+                <p id="maturity-level">Level: {{ maturity_level }}</p>
+            </div>
+            <div class="chart-container">
+                <canvas id="completionChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/quiz_result_check.js') }}"></script>
+{% endblock %}

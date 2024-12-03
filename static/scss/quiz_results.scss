@@ -1,0 +1,47 @@
+// Import quiz styles
+@import "quiz";
+
+// Results container styles
+#results-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+#quiz-results {
+  text-align: center !important;
+  font-size: 1.5rem;
+  margin: 1rem 0;
+}
+
+.chart-container {
+  max-width: 250px;
+  height: 250px !important;
+  margin: 1.5rem auto;
+}
+
+.total-score {
+  text-align: center;
+
+  h4 {
+    margin-bottom: 1rem;
+  }
+
+  p {
+    margin-bottom: 0.5rem;
+  }
+}
+
+// Card styles
+.card {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+  .card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+  }
+
+  .card-body {
+    padding: 1.5rem;
+  }
+}

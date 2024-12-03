@@ -120,34 +120,17 @@
             {% endif %}
         </div>
     </div>
-    
-    
+
+
     <section class="i_avatar">
         <img src="/static/img/avatar.jpg" alt="Dragon Avatar">
         <p class="i_text">
             Is it better to out-monster the monster or to be quietly devoured?
         </p>
     </section>
-
 </section>
+{%endblock%}
 
-{# Results section #}
-{% if total_score is defined %}
-<section class="results-container mt-4">
-    <div class="card">
-        <div class="card-header">
-            <h3 class="h4 mb-0">Quiz Results</h3>
-        </div>
-        <div class="card-body">
-            <div class="total-score mb-4">
-                <h4>Total Score: {{ total_score }}</h4>
-                <p>Level: {{ get_maturity_level(total_score, max_possible_score) }}</p>
-            </div>
-        </div>
-    </div>
-</section>
-{% endif %}
-{% endblock %}
 
 {# Jinja: Block for additional JavaScript #}
 {% block extra_js %}

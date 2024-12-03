@@ -25,15 +25,21 @@ quiz_scss = Bundle('scss/quiz.scss',
                    filters='libsass',
                    output='css/quiz.css')
 
+quiz_results_scss = Bundle('scss/quiz_results.scss',
+                   filters='libsass',
+                   output='css/quiz_results.css',
+                           )
+
 # Register assets
 assets.register('company_scss', company_scss)
 assets.register('dashboard_scss', dashboard_scss)
 assets.register('quiz_scss', quiz_scss)
+assets.register('quiz_results_scss', quiz_results_scss)
 
 # Quiz related functions
 def get_option_weights():
     try:
-        conn = sqlite3.connect('database.db')
+        conn = sqlite3.connect('questions.db')
         cursor = conn.cursor()
         cursor.execute("SELECT option_value, weight FROM option_weights")
         weights = dict(cursor.fetchall())
@@ -50,7 +56,7 @@ def calculate_question_weight(option_value):
 
 def get_quiz_data():
     try:
-        conn = sqlite3.connect('database.db')
+        conn = sqlite3.connect('questions.db')
         conn.row_factory = sqlite3.Row
         cursor = conn.cursor()
 
@@ -81,7 +87,7 @@ def get_quiz_data():
 def calculate_pillar_score(pillar_id, answers):
     try:
         pillar_score = 0
-        conn = sqlite3.connect('database.db')
+        conn = sqlite3.connect('questions.db')
         cursor = conn.cursor()
         cursor.execute("""
             SELECT question_id 
@@ -130,7 +136,7 @@ def submit_quiz():
         answers = request.form
 
         # Connect to database to get weights
-        conn = sqlite3.connect('database.db')
+        conn = sqlite3.connect('questions.db')
         cursor = conn.cursor()
 
         for question_id, selected_option in answers.items():
@@ -161,34 +167,46 @@ def submit_quiz():
         # Get quiz data
         quiz_data = get_quiz_data()
 
+
+        # Calculate maturity data
+        maturity_data = get_maturity_level(total_score, max_possible_score)
+
         # Add score data
         quiz_data.update({
             'total_score': total_score,
             'max_possible_score': max_possible_score,
-            'get_maturity_level': get_maturity_level  # Pass the function to template
+            'maturity_percentage': maturity_data['percentage'],
+            'maturity_level': maturity_data['level']
         })
 
-        return render_template('quiz.html', **quiz_data)
+        return render_template('quiz_results.html', **quiz_data)
 
     except Exception as e:
         print(f"Error processing quiz submission: {e}")
-        return render_template('quiz.html',
+        return render_template('quiz_results.html',
                                error="An error occurred while processing your submission. Please try again.",
                                **get_quiz_data())
 
 def get_maturity_level(score, max_possible_score):
     try:
         percentage = (score / max_possible_score) * 100
+        maturity_data = {
+            'percentage': percentage,
+            'level': 'Initial'
+        }
+
         if percentage >= 75:
-            return "Advanced"
+            maturity_data['level'] = "Advanced"
         elif percentage >= 50:
-            return "Intermediate"
+            maturity_data['level'] = "Intermediate"
         elif percentage >= 25:
-            return "Basic"
-        else:
-            return "Initial"
+            maturity_data['level'] = "Basic"
+        elif percentage == 0:
+            maturity_data['level'] = "No maturity score"
+
+        return maturity_data
     except ZeroDivisionError:
-        return "Unable to calculate"
+        return {'percentage': 0, 'level': "Unable to calculate"}
 
 if __name__ == '__main__':
     app.run(debug=True)
