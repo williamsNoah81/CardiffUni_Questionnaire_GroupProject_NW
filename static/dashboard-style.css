@@ -29,6 +29,7 @@ button {
 
 }
 
+
 .boxOneBtn {
     background-color: rgb(90, 179, 90);
 }
@@ -50,8 +51,7 @@ button {
     border: solid rgb(230, 230, 230) 2px;
     border-radius: 10px;
     background-color: rgb(230, 230, 230);
-    box-shadow: 1px 1px 7px -2px grey;
-
+    padding: 5px;
 }
 
 .headtextmain {

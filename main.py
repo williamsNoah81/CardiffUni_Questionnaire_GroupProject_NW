@@ -66,6 +66,10 @@ def FAQ():
 def Login():
     return render_template("log_in.html")
 
+@app.route('/Dashboard')
+def Dashboard():
+    return render_template("Dashboard.html")
+
 # @app.route('/SaveLogin' methods = ["POST"])
 # def SaveLogin():
 #     compName = request.form.get("companyNameSignUp", default = "Error")
