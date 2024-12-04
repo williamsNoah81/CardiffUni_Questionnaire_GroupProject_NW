@@ -1,0 +1,66 @@
+body {
+    font-family: Inter, sans-serif;
+    font-feature-settings: 'liga' 1, 'calt' 1; 
+}
+
+.quizbox {
+    border: solid grey 2px;
+    padding: 10%;
+    margin: 1%;
+    border-radius: 10px;
+    text-align: center;
+}
+
+
+
+.QuizContainer { 
+    display: grid;
+    grid-template-columns: auto auto;
+    margin:0% 10% 10% 10%;
+}
+
+button {
+    border-radius: 20px;
+    padding: 2% 13% 2% 13%;
+    border: none;
+    color: white;
+    margin-top: 3%;
+}
+
+.boxOneBtn {
+    background-color: rgb(90, 179, 90);
+}
+
+.boxTwoBtn {
+    background-color: rgb(92, 176, 255);
+}
+
+.boxThreeBtn {
+    background-color: rgb(255, 159, 49);
+}
+
+.boxFourBtn {
+    background-color: rgb(160, 10, 160);
+}
+
+.header {
+    margin: 0% 10% 1% 10%;
+    border: solid rgb(230, 230, 230) 2px;
+    border-radius: 10px;
+    background-color: rgb(230, 230, 230);
+}
+
+.headtextmain {
+    font-size: 30px;
+    margin-left: 2%;
+    font-weight: lighter;
+}
+
+.headtextsub {
+    font-size: 15px;
+    margin-left: 2%;
+    margin-top: -1.5%;
+    color: grey;
+    font-weight: lighter;
+
+}
