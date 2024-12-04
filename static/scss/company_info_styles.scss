@@ -1,0 +1,198 @@
+$box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+
+//Text elements styling
+h1 {
+  font-size: 3.5rem;
+  text-align: center;
+}
+
+h2, h3 {
+  font-size: 2.5rem;
+  text-align: center;
+}
+
+p{
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  h1, h2, h3 {
+    font-size: 2rem;
+    text-align: center;
+  }
+  p{
+    font-size: 1rem;
+    text-align: center;
+  }
+}
+
+//Carousel styling
+.carousel-container {
+  .carousel {
+    // Add shadow to carousel
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+
+    // Make carousel corners rounded
+    border-radius: 0.5rem;
+    overflow: hidden;
+
+    // Carousel animations
+    .carousel-item {
+      opacity: 0;
+      transition: opacity 0.7s ease-in-out;
+
+      &.active {
+        opacity: 1;
+      }
+
+      // Slide animations
+      &-next.carousel-item-start,
+      &-prev.carousel-item-end {
+        transform: translateX(0);
+        transition: transform 0.7s ease-in-out;
+      }
+
+      &-next,
+      &-end:not(.active) {
+        transform: translateX(100%);
+        transition: transform 0.7s ease-in-out;
+      }
+
+      &-prev,
+      &-start:not(.active) {
+        transform: translateX(-100%);
+        transition: transform 0.7s ease-in-out;
+      }
+    }
+  }
+
+  //Carousel responsive
+  @media (max-width: 768px) {
+    .carousel-item img {
+      height: 40vh !important; // Override inline style for mobile
+    }
+  }
+
+  //Carousel controls visibility
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 10%;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  // Show controls when hovering over carousel
+  &:hover {
+    .carousel-control-prev,
+    .carousel-control-next {
+      opacity: 0.7;
+    }
+  }
+
+  // Indicators visibility and animation
+  .carousel-indicators {
+    margin-bottom: 1rem;
+
+    button {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin: 0 5px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+
+      &.active {
+        transform: scale(1.2);
+      }
+
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+  }
+}
+
+
+//Staff Card Styling
+.card {
+  transition: transform 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  .card-img-top {
+    border-radius: 50%;
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .card-title {
+    color: #333;
+    font-weight: 600;
+  }
+
+  .card-subtitle {
+    color: #666;
+  }
+
+  .card-text {
+    color: #555;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+//Footer Styling (for base template)
+.footer {
+  .social-links {
+    a {
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #0d6efd !important;
+      }
+    }
+  }
+
+  ul {
+    li {
+      a {
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: #0d6efd !important;
+        }
+      }
+    }
+  }
+
+  // Improve spacing on mobile
+  @media (max-width: 768px) {
+    .social-links {
+      margin-bottom: 2rem;
+    }
+
+    h5 {
+      margin-top: 1rem;
+    }
+  }
+}
+
+//Navbar Styling.
+.bg-body-tertiary{
+  justify-content: right;
+  .navbar-toggler{
+    margin: 1rem;
+  }
+}
+
+//Staff Card Styling
+#cardContainer{
+  box-shadow: $box-shadow;
+}

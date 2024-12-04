@@ -1,0 +1,64 @@
+{
+  "title": "Quiz",
+  "quiz_title": "Data Governance policy",
+  "quiz_description": "Does your organization have a formal data governance policy?",
+  "questions": [
+    {
+      "id": 1,
+      "type": "multiple_choice",
+      "text": "Question Placeholder",
+      "options": [
+        {
+          "value": "a",
+          "text": "Yes"
+        },
+        {
+          "value": "b",
+          "text": "No"
+        },
+        {
+          "value": "c",
+          "text": "I don't know"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "multiple_choice",
+      "text": "Question Placeholder",
+      "options": [
+        {
+          "value": "a",
+          "text": "Yes"
+        },
+        {
+          "value": "b",
+          "text": "No"
+        },
+        {
+          "value": "c",
+          "text": "I don't know"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "multiple_choice",
+      "text": "Question Placeholder",
+      "options": [
+        {
+          "value": "a",
+          "text": "Yes"
+        },
+        {
+          "value": "b",
+          "text": "No"
+        },
+        {
+          "value": "c",
+          "text": "I don't know"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+    {
+        "Number" : 1,
+        "Question" : "Do I only have to pay once?",
+        "Answer" : "Yes, the payment to use this tool is a one time thing and you will not be aksed to pay again"
+    },
+
+    {
+        "Number" : 2,
+        "Question" : "Is this fully anonymous?",
+        "Answer" : "Yes, we only need the level of your job within the company, but otherwise, you will stay completely anonymous"
+    },
+
+    {
+        "Number" : 3,
+        "Question" : "What is data maturity?",
+        "Answer" : "It is a measure of the reliability, effectiveness, and efficiency of an organisation's data management"
+    },
+
+    {
+        "Number" : 4,
+        "Question" : "What is data governance?",
+        "Answer" : "It is the data management discipline that focuses on the quality, security and availability of an organization's data."
+    }
+
+]

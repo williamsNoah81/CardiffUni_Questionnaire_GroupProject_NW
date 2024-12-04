@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ title|default("Homepage")}}
+{% endblock %}
+
+{%block page_styles %}
+<link rel="stylesheet" href="/static/css/Homepage.css">
+{% endblock %}
+
+{% block content%}
+    <main>
+        <script src = "/static/js/Homepage.js"></script>
+        
+        <div ID = "Homepage" class = "Homepage">
+            <div class = "Header">
+                <p class = "Header_Body">Maven</p>
+            </div>
+        </div>
+        
+    </main>
+{% endblock %}

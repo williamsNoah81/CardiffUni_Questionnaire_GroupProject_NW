@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title|default('User Dashboard') }}{% endblock %}
+
+{% block page_styles %}
+{% assets "dashboard_scss" %}
+<link rel="stylesheet" href="{{ ASSET_URL }}">
+{% endassets %}
+{% endblock %}
+
+<!--Main content-->
+
+{% block content %}
+<!--Charts Example Section-->
+
+
+<header class="headerBlock">
+    <h1>User Dashboard</h1>
+<p>
+    Find statistics, charts and more about your account here.
+</p>
+</header>
+<!--Quick Actions-->
+<section class="container-fluid">
+    <h3 class="text">Quick actions</h3>
+    <!--Creates Quick actions-->
+    <div class="QuickActions" id="quickActionsGrid">
+        <div class="row g-4">
+            <!-- Add New User -->
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-user-plus fa-2x text-primary"></i>
+                        </div>
+                        <h5 class="card-title">Manage Users</h5>
+                        <p class="card-text small text-muted">Here, you can manage users</p>
+                        <button class="btn btn-outline-primary btn-sm mt-2" onclick="handleAddUser()">
+                            Manage users
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generate Report -->
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-file-alt fa-2x text-success"></i>
+                        </div>
+                        <h5 class="card-title">Randomiser Demo</h5>
+                        <p class="card-text small text-muted">Test Data Generator</p>
+                        <button class="btn btn-outline-success btn-sm mt-2" onclick="handleGenerateReport()">
+                            Generate
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Analytics -->
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-chart-line fa-2x text-info"></i>
+                        </div>
+                        <h5 class="card-title">Analytics</h5>
+                        <p class="card-text small text-muted">Output random statistics</p>
+                        <button class="btn btn-outline-info btn-sm mt-2" onclick="createStatsOverview()">
+                            View
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Settings -->
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-cog fa-2x text-secondary"></i>
+                        </div>
+                        <h5 class="card-title">Settings</h5>
+                        <p class="card-text small text-muted">Manage general settings</p>
+                        <button class="btn btn-outline-secondary btn-sm mt-2" onclick="handleSettings()">
+                            Open settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--Charts-->
+<section class="container" id="chartsGrid">
+    <!-- JS Creates the grid here
+        <div class="stats-fade-in">
+            <h2 class="mx-auto p-3">Stats Overview</h2>
+            <div class="row g-5">
+                <div class="col-12 col-md-6">
+                    <div class="card shadow-sm chart-container">
+                        <div class="card-body">
+                            <h5 class="card-title">Vote Distribution</h5>
+                            <div style="height: 300px;">
+                                <canvas id="pieChart" style="display: block; box-sizing: border-box; height: 300px; width: 410px;" width="410" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="card shadow-sm chart-container">
+                        <div class="card-body">
+                            <h5 class="card-title">Monthly Sales</h5>
+                            <div style="height: 300px;">
+                                <canvas id="barChart" style="display: block; box-sizing: border-box; height: 300px; width: 410px;" width="410" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    -->
+</section>
+
+<section class="container-fluid" id="userContainer">
+
+</section>
+{% endblock %}
+
+
+{% block extra_js %}
+{# Jinja: url_for function generates URL for static file #}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+<!--Chart JS (experimental)-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+{% endblock %}
