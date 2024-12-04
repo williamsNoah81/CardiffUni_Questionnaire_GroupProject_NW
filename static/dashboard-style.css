@@ -9,6 +9,7 @@ body {
     margin: 1%;
     border-radius: 10px;
     text-align: center;
+    box-shadow: 1px 1px 7px -2px grey;
 }
 
 
@@ -25,6 +26,7 @@ button {
     border: none;
     color: white;
     margin-top: 3%;
+
 }
 
 .boxOneBtn {
@@ -48,12 +50,15 @@ button {
     border: solid rgb(230, 230, 230) 2px;
     border-radius: 10px;
     background-color: rgb(230, 230, 230);
+    box-shadow: 1px 1px 7px -2px grey;
+
 }
 
 .headtextmain {
     font-size: 30px;
     margin-left: 2%;
     font-weight: lighter;
+    
 }
 
 .headtextsub {
@@ -62,5 +67,5 @@ button {
     margin-top: -1.5%;
     color: grey;
     font-weight: lighter;
-
+    
 }
