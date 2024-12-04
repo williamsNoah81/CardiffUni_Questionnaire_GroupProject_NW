@@ -10,9 +10,9 @@ app = Flask(__name__,
             )
 
 
-@app.route('/')
-def hello():
-    return 'Hello, World!'
+@app.route('/Dashboard')
+def Dashboard():
+    return render_template("Dashboard.html")
 
 
 if __name__ == '__main__':
