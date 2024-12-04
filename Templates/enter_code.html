@@ -7,13 +7,23 @@
     {% block title %}
     Enter Code
     {% endblock %}
+
+    <!-- adding my stylesheet -->
+    {% block page_styles %}
+    {% assets "Login_scss" %}
+    <link rel="stylesheet" href="{{ ASSET_URL }}">
+    {% endassets %}
+    {% endblock %}
 </head>
 <body>
     {% block content %}
-    <a href="/Login"><button class = "btn btn-success" >I am the admin</button></a>
-        <form action="">
-            <input type="text">
+    <section class = "enterCode .container-sm">
+        <a href="/Login"><button class = "btn btn-success" >I am the admin</button></a>
+        <form action="" class = "codeBox">
+            <label for="codeInput">Please enter the code given to you by your organisation.</label>
+            <input type="text" id="codeInput" class="form-control" placeholder="XXXXXX">
         </form>
+    </section>
     {% endblock %}
 </body>
 </html>

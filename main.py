@@ -121,11 +121,12 @@ def saveLogin():
             conn.close()
             return msg
 
-@app.route('/Login/Check', methods = ["POST"] )
+@app.route('/Login/Check', methods = ["POST", "GET"] )
 def checkLogin():
 
     compName = request.form.get("companyNameLogin", default = "Error")
     password = request.form.get("passwordLogin", default = "Error")
+    loggedIn = False
 
     try:
         conn = sqlite3.connect("database.db")
@@ -136,6 +137,30 @@ def checkLogin():
         print("there was an error")
     finally:
         conn.close()
+
+    namePresent = False
+    msg = "Username or password incorrect"
+    for name in Names:
+        if name[1] == compName:
+            namePresent = True
+            companyID = name[0]
+            break
+    if namePresent:
+        try:
+            conn = sqlite3.connect("database.db")
+            cur = conn.cursor()
+            cur.execute("SELECT Password FROM CompanyLogin WHERE CompanyID = ?", (companyID))
+            if cur.fetchall() == compName:
+                loggedIn = True
+                msg = "Successfully logged in"
+                return redirect('/')
+        except:
+            print("there was an error")
+        finally:
+            conn.close()
+
+    print(Names)
+    return Names
 
 
 @app.route('/Quiz')
