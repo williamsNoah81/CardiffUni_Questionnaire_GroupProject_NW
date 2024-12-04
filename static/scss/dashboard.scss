@@ -1,0 +1,66 @@
+//Importing styles from company info file
+@import "company_info_styles.scss";
+
+
+//Custom Text Element Styling
+h3{
+    padding: 1rem;
+    margin: 0.5rem;
+}
+
+//Fade-in Animations for User Dashboard
+.stats-fade-in, .container-fluid, .headerBlock{
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.chart-container, .container-fluid, .headerBlock{
+    animation: scaleIn 0.6s ease-out forwards;
+    opacity: 0;
+    transform: scale(0.95);
+    animation-delay: 0.3s;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Optional hover effects for cards */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: $box-shadow;
+}
+
+
+//Chart Container Styling
+.card-body{
+    box-shadow: $box-shadow;
+}
+
+//Quick Actions Styling
+#quickActionsGrid{
+    margin-bottom: 1rem;
+}

@@ -1,0 +1,190 @@
+@import "company_info_styles.scss";
+
+// Colour variables
+$primary-next-button: green;
+$primary-previous-button: blue;
+$primary-submit-button: #007bff;
+$primary-skip-button: #F0F0F0;
+
+//Variables for responsiveness
+$hover-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+$mobile-breakpoint: 768px;
+$spacing: 1rem;
+
+// Quiz Container Styles
+.quiz-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: $spacing;
+
+  h3 {
+    background-color: #F5F5F5;
+    padding: 1rem 1rem;
+    border-radius: 0.2rem;
+  }
+
+  .card-header {
+    justify-content: center;
+  }
+
+  @media (max-width: $mobile-breakpoint) {
+    max-width: 100%;
+    padding: $spacing 0.5rem;
+
+    .card-header {
+      padding: 1rem 0.5rem;
+
+      h1 {
+        font-size: 1.2rem;
+        margin: 0;
+      }
+    }
+
+    .card-body {
+      padding: 0.5rem;
+    }
+  }
+}
+
+// Question Styles
+.question-text {
+  @media (max-width: $mobile-breakpoint) {
+    h3 {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      background-color: #F5F5F5;
+      padding: .5rem 1rem;
+      border-radius: 0.2rem;
+    }
+  }
+}
+
+// Options Styles
+.quiz-options {
+  @media (max-width: $mobile-breakpoint) {
+    .quiz-choice {
+      margin-bottom: 1rem;
+
+      input[type="radio"] {
+        margin-right: 0.5rem;
+      }
+
+      label {
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
+
+// Progress Bar Styles
+.progress-container {
+  @media (max-width: $mobile-breakpoint) {
+    margin: 1rem 0;
+
+    .progress-text {
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: 0.5rem;
+    }
+  }
+}
+
+// Navigation Buttons Styling
+.navigation-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  @media (max-width: $mobile-breakpoint) {
+    gap: 0.5rem;
+    padding: 0.5rem;
+
+    // Make buttons take full width on very small screens
+    @media (max-width: 480px) {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+  }
+
+  // Common button styles
+  button {
+    flex: 1;
+    min-width: fit-content;
+    padding: 0.625rem 1.25rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+
+    @media (max-width: $mobile-breakpoint) {
+      padding: 0.5rem 1rem;
+
+      &:active {
+        transform: scale(0.98);
+      }
+    }
+
+    // Remove hover effects on touch devices
+    @media (hover: none) {
+      &:hover {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+  }
+
+  // Previous button
+  #prevBtn, .previous-button {
+    background-color: $primary-previous-button;
+    color: white;
+
+    &:hover:not(:disabled) {
+      background-color: darken($primary-previous-button, 10%);
+      transform: translateY(-2px);
+      box-shadow: $hover-shadow;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  // Next button
+  #nextBtn, .next-button {
+    background-color: $primary-next-button;
+    color: white;
+
+    &:hover {
+      background-color: darken($primary-next-button, 10%);
+      transform: translateY(-2px);
+      box-shadow: $hover-shadow;
+    }
+  }
+
+  // Skip Button
+  #skipBtn, .skip-button {
+    background-color: darken($primary-skip-button, 10%);
+
+    &:hover {
+      background-color: darken($primary-skip-button, 20%);
+      transform: translateY(-2px);
+      box-shadow: $hover-shadow;
+    }
+  }
+
+  // Submit button
+  #submitBtn, .submit-button {
+    background-color: $primary-submit-button;
+    color: white;
+
+    &:hover {
+      background-color: darken($primary-submit-button, 10%);
+      transform: translateY(-2px);
+      box-shadow: $hover-shadow;
+    }
+  }
+}
