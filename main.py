@@ -76,6 +76,12 @@ def enterCode():
     return render_template('enter_code.html')
 
 @app.route('/Login/Signup', methods = ["POST", "GET"] )
+    """
+    After being validated in javascript, this function saves the inputted
+    login info for a company, and also generates a six character code for
+    employees to use.
+    :return: homepage url, error message
+    """
 def saveLogin():
     if request.method == "GET":
         return render_template("log_in.html")
@@ -126,7 +132,13 @@ def saveLogin():
             conn.close()
             return msg
 
-@app.route('/Login/Check', methods = ["POST", "GET"] )
+@app.route('/Login/Check', methods = ["POST"] )
+    """
+    Checks the inputted log in details against the login table of the database
+    This either takes the user to the home page or to the login page with
+    an alert for invalid details.
+    :return: invalid login page, homepage url
+    """
 def checkLogin():
 
     compName = request.form.get("companyNameLogin", default = "Error")
@@ -167,8 +179,7 @@ def checkLogin():
         finally:
             conn.close()
     else:
-                return render_template("login_invalid.html")
-    return msg
+        return render_template("login_invalid.html")
 
 
 @app.route('/Quiz')
