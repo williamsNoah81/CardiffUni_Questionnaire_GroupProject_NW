@@ -46,6 +46,11 @@ assets.register('quiz_scss', quiz_scss)
 
 
 #App routes
+
+@app.route('/')
+def OpenPage():
+    return redirect("/Login")
+
 @app.route('/company_info')
 def company_info():
     return render_template("company_info.html")
@@ -54,7 +59,7 @@ def company_info():
 def dashboard():
     return render_template("user_dashboard.html")
     
-@app.route('/')
+@app.route('/Home')
 def Homepage():
     return render_template('Homepage.html')
 
@@ -113,7 +118,7 @@ def saveLogin():
             )
             conn.commit()
             msg = "Details saved"
-            return redirect("/")
+            return redirect("/Home")
         except Exception as e:
             conn.rollback()
             msg = "Error in creating account"
@@ -134,7 +139,7 @@ def checkLogin():
         cur.execute("SELECT CompanyID, CompanyName FROM CompanyLogin")
         Names = cur.fetchall()
     except:
-        print("there was an error")
+        print("there was an error in fetching")
     finally:
         conn.close()
 
@@ -149,18 +154,21 @@ def checkLogin():
         try:
             conn = sqlite3.connect("database.db")
             cur = conn.cursor()
-            cur.execute("SELECT Password FROM CompanyLogin WHERE CompanyID = ?", (companyID))
-            if cur.fetchall() == compName:
+            pwd = cur.execute("SELECT Password FROM CompanyLogin WHERE CompanyID = ?", (str(companyID)))
+            dbPassword = pwd.fetchone()[0]
+            if dbPassword == password:
                 loggedIn = True
                 msg = "Successfully logged in"
-                return redirect('/')
+                return redirect('/Home')
+            else:
+                return render_template("login_invalid.html")
         except:
-            print("there was an error")
+            msg = "there was an error in verifying login"
         finally:
             conn.close()
-
-    print(Names)
-    return Names
+    else:
+                return render_template("login_invalid.html")
+    return msg
 
 
 @app.route('/Quiz')

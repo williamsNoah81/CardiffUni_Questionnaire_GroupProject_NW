@@ -42,7 +42,7 @@ function changeForm(){
 // }
 
 function validCheck(){
-    const Username = document.forms["SignUp"]["companyNameSignUp"];
+    // const Username = document.forms["SignUp"]["companyNameSignUp"];
     const Password = document.forms["SignUp"]["passwordSignUp"];
     const PasswordConfirm = document.forms["SignUp"]["passwordConfirm"];
     if (Password.value === PasswordConfirm.value){
@@ -55,3 +55,12 @@ function validCheck(){
     }
 }
 
+function wrongLogin(){
+    const Username = document.forms["LogIn"]["companyNameLogin"];
+    const Password = document.forms["LogIn"]["passwordLogin"];
+
+    Username.setCustomValidity("Username or password incorrect");
+    Password.setCustomValidity("Username or password incorrect");
+    const Msg = document.getElementById("passwordInvalid");
+    Msg.innerHTML = Password.validationMessage;
+}
