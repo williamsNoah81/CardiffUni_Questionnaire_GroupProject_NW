@@ -27,6 +27,9 @@
     .enterCode .codeBox input {
       width: fit-content;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+    .enterCode .codeBox button {
+      margin-top: 15px;
+      width: fit-content; }
 
 .alert {
   width: 80%; }
