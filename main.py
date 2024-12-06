@@ -5,6 +5,9 @@ import sqlite3
 import random
 import string
 
+currentID = 0
+currentAdmin = False
+
 app = Flask(__name__,
             static_url_path='/static',
             static_folder='static',
@@ -62,7 +65,7 @@ def dashboard():
 @app.route('/Home')
 def Homepage():
     return render_template('Homepage.html')
-
+    
 @app.route('/FAQ')
 def FAQ():
     return render_template('FAQ.html')
@@ -128,9 +131,15 @@ def saveLogin():
         except Exception as e:
             conn.rollback()
             msg = "Error in creating account"
-        finally:
-            conn.close()
             return msg
+        finally:
+            ID = cur.execute("SELECT CompanyID FROM CompanyLogin WHERE CompanyName = ?", (compName))
+            global currentID
+            currentID = ID.fetchone()[0]
+            global currentAdmin
+            currentAdmin = True
+            conn.close()
+
 
 @app.route('/Login/Check', methods = ["POST"] )
 def checkLogin():
@@ -143,7 +152,7 @@ def checkLogin():
     compName = request.form.get("companyNameLogin", default = "Error")
     password = request.form.get("passwordLogin", default = "Error")
     loggedIn = False
-
+    
     try:
         conn = sqlite3.connect("database.db")
         cur = conn.cursor()
@@ -159,17 +168,21 @@ def checkLogin():
     for name in Names:
         if name[1] == compName:
             namePresent = True
-            companyID = name[0]
+            ID = name[0]
             break
     if namePresent:
         try:
             conn = sqlite3.connect("database.db")
             cur = conn.cursor()
-            pwd = cur.execute("SELECT Password FROM CompanyLogin WHERE CompanyID = ?", (str(companyID)))
+            pwd = cur.execute("SELECT Password FROM CompanyLogin WHERE CompanyID = ?", (str(ID)))
             dbPassword = pwd.fetchone()[0]
             if dbPassword == password:
                 loggedIn = True
                 msg = "Successfully logged in"
+                global currentID
+                currentID = ID
+                global currentAdmin
+                currentAdmin = True
                 return redirect('/Home')
             else:
                 return render_template("login_invalid.html")
@@ -179,6 +192,40 @@ def checkLogin():
             conn.close()
     else:
         return render_template("login_invalid.html")
+
+@app.route('/Code/Check', methods = ["POST"] )
+def checkCode():
+    """
+    Checks the inputted code against the codes in the database, if not found, shows the invalid page
+    companyID is stored for the login.
+    :return: invalid login page, homepage url
+    """
+    codeInput = request.form.get("codeInput", default = "Error")
+    loggedIn = False
+    
+
+    try:
+        conn = sqlite3.connect("database.db")
+        cur = conn.cursor()
+        cur.execute("SELECT CompanyID, CompanyCode FROM CompanyLogin")
+        Codes = cur.fetchall()
+    except:
+        print("there was an error in fetching")
+    finally:
+        conn.close()
+
+    codePresent = False
+    for code in Codes:
+        if code[1] == codeInput:
+            global currentID
+            currentID = code[0]
+            codePresent = True
+            global currentAdmin
+            currentAdmin = False
+            return redirect('/Home')
+            break
+    if codePresent == False:
+        return render_template("code_invalid.html")
 
 
 @app.route('/Quiz')

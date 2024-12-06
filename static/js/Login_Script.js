@@ -54,13 +54,3 @@ function validCheck(){
         Msg.innerHTML = PasswordConfirm.validationMessage;
     }
 }
-
-function wrongLogin(){
-    const Username = document.forms["LogIn"]["companyNameLogin"];
-    const Password = document.forms["LogIn"]["passwordLogin"];
-
-    Username.setCustomValidity("Username or password incorrect");
-    Password.setCustomValidity("Username or password incorrect");
-    const Msg = document.getElementById("passwordInvalid");
-    Msg.innerHTML = Password.validationMessage;
-}
