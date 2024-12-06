@@ -133,12 +133,17 @@ def saveLogin():
             msg = "Error in creating account"
             return msg
         finally:
-            ID = cur.execute("SELECT CompanyID FROM CompanyLogin WHERE CompanyName = ?", (compName))
-            global currentID
-            currentID = ID.fetchone()[0]
-            global currentAdmin
-            currentAdmin = True
-            conn.close()
+            try:
+                ID = cur.execute("SELECT CompanyID FROM CompanyLogin WHERE CompanyName = ?;", [compName])
+                global currentID
+                currentID = ID.fetchone()[0]
+            except Exception as e:
+                conn.rollback()
+                return "Error"
+            finally:
+                global currentAdmin
+                currentAdmin = True
+                conn.close()
 
 
 @app.route('/Login/Check', methods = ["POST"] )
@@ -174,7 +179,7 @@ def checkLogin():
         try:
             conn = sqlite3.connect("database.db")
             cur = conn.cursor()
-            pwd = cur.execute("SELECT Password FROM CompanyLogin WHERE CompanyID = ?", (str(ID)))
+            pwd = cur.execute("SELECT Password FROM CompanyLogin WHERE CompanyID = ?;", [str(ID)])
             dbPassword = pwd.fetchone()[0]
             if dbPassword == password:
                 loggedIn = True
