@@ -19,3 +19,19 @@
   .selectForm button {
     float: right;
     margin-right: 10%; }
+
+.enterCode {
+  padding-bottom: 2%; }
+  .enterCode .codeBox {
+    margin-top: 30px; }
+    .enterCode .codeBox input {
+      width: fit-content;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+    .enterCode .codeBox button {
+      margin-top: 15px;
+      width: fit-content; }
+
+.alert {
+  width: 80%; }
+  .alert img {
+    height: 5%; }

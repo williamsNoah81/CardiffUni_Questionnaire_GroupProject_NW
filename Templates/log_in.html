@@ -21,6 +21,9 @@
 <body>
     <!-- adding the main content of the file -->
     {% block content %}
+    {% block invlaidMessage %}
+    {% endblock %}
+    <a href="/Code"><button class = "btn btn-success" >I am not the admin</button></a>
     <section class = "login_signup_form">
       <form id = "Select" class = "selectForm">
         <select class="form-select" aria-label="Select form" ID = "selectForm">
@@ -32,35 +35,37 @@
       </form>
         
       <!-- Log in form -->
-      <div ID = "LogInHide" class = "LogIn">
-        <form id = "LogIn" class="row g-3 needs-validation" novalidate>
+      <div ID = "LogInHide" class = "LogIn" >
+        <form id = "LogIn" action = "http://127.0.0.1:5000/Login/Check" method = "POST" class="row g-3 needs-validation" novalidate>
           <div class="mb-3" id = "LogIn">
             <label for="companyName" class="form-label">Name of Company</label>
-            <input required type="text" class="form-control" id="companyNameLogIn" >
+            <input name = "companyNameLogin" required type="text" class="form-control" id="companyNameLogIn" >
           </div>
 
           <div class="mb-3">
             <label for="password" class="form-label">Password</label>
-            <input required type="password" class="form-control" id="passwordLogIn" aria-describedby="passwordText">
+            <input name = "passwordLogin" required type="password" class="form-control" id="passwordLogIn" aria-describedby="passwordText">
+            <div class="invalid-feedback" id = "passwordInvalid">
+              Please fill out details.
+            </div>
           </div>
 
-          <!-- stores info temporaily and checks against created details  -->
-          <button type="submit" class="btn btn-primary">Submit</button>
+          <button type="submit" class="btn btn-primary">Login</button>
         </form>
       </div>
         
       <!-- Sign Up form -->
       <div hidden ID = "SignUpHide" class = "SignUp">
-        <form id = "SignUp" method = "POST" class="row g-3 needs-validation" novalidate>
+        <form id = "SignUp" action = "http://127.0.0.1:5000/Login/Signup" method = "POST" class="row g-3 needs-validation" novalidate>
           <div class="mb-3">              
             <label for="companyName" class="form-label">Name of Company</label>
-            <input required type="text" class="form-control" id="companyNameSignUp" aria-describedby="nameText">
+            <input name = "companyNameSignup" required type="text" class="form-control" id="companyNameSignUp" aria-describedby="nameText">
             <div id="nameText" class="form-text">This will act as your username</div>
           </div>
 
           <div class="mb-3">
             <label for="passwordSignUp" class="form-label">Password</label>
-            <input required type="password" class="form-control" id="passwordSignUp" aria-describedby="passwordText">
+            <input name = "passwordSignup" required type="password" class="form-control" id="passwordSignUp" aria-describedby="passwordText">
             <div id="passwordText" class="form-text">Do not share this password with anyone</div>
           </div>
 
@@ -84,7 +89,8 @@
             </div>
           </div>
 
-          <button type="submit" class="btn btn-primary" >Submit</button>
+          <button type="submit" class="btn btn-primary">Sign up</button>
+          
         </form>
       </div>
     </section>

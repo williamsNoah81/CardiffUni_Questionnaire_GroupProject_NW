@@ -1,7 +1,12 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, redirect, request
 from flask_assets import Environment, Bundle
 import json
 import sqlite3
+import random
+import string
+
+currentID = 0
+currentAdmin = False
 
 app = Flask(__name__,
             static_url_path='/static',
@@ -31,7 +36,6 @@ quiz_scss = Bundle('scss/quiz.scss',
                         output='css/quiz.css') #Only .css files
 
 
-
 #Company Scss
 assets.register('company_scss', company_scss)
 #User Dashboard Scss
@@ -44,8 +48,12 @@ assets.register('Login_scss', Login_scss)
 assets.register('quiz_scss', quiz_scss)
 
 
-
 #App routes
+
+@app.route('/')
+def OpenPage():
+    return redirect("/Login")
+
 @app.route('/company_info')
 def company_info():
     return render_template("company_info.html")
@@ -54,31 +62,170 @@ def company_info():
 def dashboard():
     return render_template("user_dashboard.html")
     
-@app.route('/')
+@app.route('/Home')
 def Homepage():
     return render_template('Homepage.html')
-
+    
 @app.route('/FAQ')
 def FAQ():
     return render_template('FAQ.html')
 
-@app.route('/Login')
-def Login():
+@app.route('/Login', methods = ["GET"] )
+def login():
     return render_template("log_in.html")
 
-# @app.route('/SaveLogin' methods = ["POST"])
-# def SaveLogin():
-#     compName = request.form.get("companyNameSignUp", default = "Error")
-#     password = request.form.get("PasswordSignUp", default = "Error")
+@app.route('/Code')
+def enterCode():
+    return render_template('enter_code.html')
+
+@app.route('/Login/Signup', methods = ["POST", "GET"] )
+def saveLogin():
+    """
+    After being validated in javascript, this function saves the inputted
+    login info for a company, and also generates a six character code for
+    employees to use.
+    :return: homepage url, error message
+    """
+    if request.method == "GET":
+        return render_template("log_in.html")
+    else:
+        compName = request.form.get("companyNameSignup", default = "Error")
+        password = request.form.get("passwordSignup", default = "Error")
+
+        try:
+            conn = sqlite3.connect("database.db")
+            cur = conn.cursor()
+            cur.execute("SELECT CompanyCode FROM CompanyLogin")
+            codes = cur.fetchall()
+        except:
+            print("there was an error")
+        finally:
+            conn.close()
+
+        validCode = False
+        while not validCode:
+            code = ""
+            currentChar = 0
+            for i in range(0,6):
+                if random.randint(0,1) == 0:
+                    currentChar = random.choice(string.ascii_letters)
+                else:
+                    currentChar = str(random.randint(0,9))
+                code = code + currentChar
+
+            validCode = True
+            for value in codes:
+                if value == code:
+                    validCode = False
+
+        try:
+            conn = sqlite3.connect("database.db")
+            cur = conn.cursor()
+            cur.execute(
+                "INSERT INTO CompanyLogin ('CompanyName', 'Password', 'CompanyCode') VALUES(?,?,?)",
+                (compName, password, code)
+            )
+            conn.commit()
+            msg = "Details saved"
+            return redirect("/Home")
+        except Exception as e:
+            conn.rollback()
+            msg = "Error in creating account"
+            return msg
+        finally:
+            ID = cur.execute("SELECT CompanyID FROM CompanyLogin WHERE CompanyName = ?", (compName))
+            global currentID
+            currentID = ID.fetchone()[0]
+            global currentAdmin
+            currentAdmin = True
+            conn.close()
+
+
+@app.route('/Login/Check', methods = ["POST"] )
+def checkLogin():
+    """
+    Checks the inputted log in details against the login table of the database
+    This either takes the user to the home page or to the login page with
+    an alert for invalid details.
+    :return: invalid login page, homepage url
+    """
+    compName = request.form.get("companyNameLogin", default = "Error")
+    password = request.form.get("passwordLogin", default = "Error")
+    loggedIn = False
     
-#     conn = sqlite3.connect("database.db")
-#     cur = conn.cursor()
-# 	cur.execute(
-#         "INSERT INTO __ ('companyName', 'password', 'companyCode')"
-#         (compName, password, code)
-#     )
-#     conn.commit()
-#     conn.close()
+    try:
+        conn = sqlite3.connect("database.db")
+        cur = conn.cursor()
+        cur.execute("SELECT CompanyID, CompanyName FROM CompanyLogin")
+        Names = cur.fetchall()
+    except:
+        print("there was an error in fetching")
+    finally:
+        conn.close()
+
+    namePresent = False
+    msg = "Username or password incorrect"
+    for name in Names:
+        if name[1] == compName:
+            namePresent = True
+            ID = name[0]
+            break
+    if namePresent:
+        try:
+            conn = sqlite3.connect("database.db")
+            cur = conn.cursor()
+            pwd = cur.execute("SELECT Password FROM CompanyLogin WHERE CompanyID = ?", (str(ID)))
+            dbPassword = pwd.fetchone()[0]
+            if dbPassword == password:
+                loggedIn = True
+                msg = "Successfully logged in"
+                global currentID
+                currentID = ID
+                global currentAdmin
+                currentAdmin = True
+                return redirect('/Home')
+            else:
+                return render_template("login_invalid.html")
+        except:
+            msg = "there was an error in verifying login"
+        finally:
+            conn.close()
+    else:
+        return render_template("login_invalid.html")
+
+@app.route('/Code/Check', methods = ["POST"] )
+def checkCode():
+    """
+    Checks the inputted code against the codes in the database, if not found, shows the invalid page
+    companyID is stored for the login.
+    :return: invalid login page, homepage url
+    """
+    codeInput = request.form.get("codeInput", default = "Error")
+    loggedIn = False
+    
+
+    try:
+        conn = sqlite3.connect("database.db")
+        cur = conn.cursor()
+        cur.execute("SELECT CompanyID, CompanyCode FROM CompanyLogin")
+        Codes = cur.fetchall()
+    except:
+        print("there was an error in fetching")
+    finally:
+        conn.close()
+
+    codePresent = False
+    for code in Codes:
+        if code[1] == codeInput:
+            global currentID
+            currentID = code[0]
+            codePresent = True
+            global currentAdmin
+            currentAdmin = False
+            return redirect('/Home')
+            break
+    if codePresent == False:
+        return render_template("code_invalid.html")
 
 
 @app.route('/Quiz')
@@ -102,4 +249,3 @@ def quiz_redirect():
                            )
 if __name__ == '__main__':
     app.run(debug=True)
-

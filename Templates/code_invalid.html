@@ -1,0 +1,11 @@
+<!-- This page is the same as the log in with an alert saying that the user could not log in -->
+{% extends 'enter_code.html' %}
+
+{% block invlaidMessage %}
+    <div class="alert alert-danger d-flex align-items-center" role="alert">
+       <div>
+        <i class="bi bi-exclamation-triangle-fill"></i>
+          Incorrect code.
+        </div>
+      </div>
+{% endblock %}
