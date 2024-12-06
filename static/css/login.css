@@ -1,12 +1,12 @@
-.login_signup_form {
+.login_signup_form, .payment {
   padding: 30px; }
-  .login_signup_form .mb-3 {
+  .login_signup_form .mb-3, .payment .mb-3 {
     padding: 10px; }
-  .login_signup_form .form-control {
+  .login_signup_form .form-control, .payment .form-control {
     width: 85%;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
-  .login_signup_form button {
-    margin-top: 5px;
+  .login_signup_form button, .payment button {
+    margin-top: 10px;
     width: fit-content; }
 
 .LogIn .SignUp {

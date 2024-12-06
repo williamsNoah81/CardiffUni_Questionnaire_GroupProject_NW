@@ -78,6 +78,10 @@ def login():
 def enterCode():
     return render_template('enter_code.html')
 
+@app.route('/Payment')
+def OpenPayment():
+    return render_template('payment.html')
+
 @app.route('/Login/Signup', methods = ["POST", "GET"] )
 def saveLogin():
     """
