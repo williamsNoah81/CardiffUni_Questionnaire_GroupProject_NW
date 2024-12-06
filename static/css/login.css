@@ -18,7 +18,8 @@
     width: 90%; }
   .selectForm button {
     float: right;
-    margin-right: 10%; }
+    margin-right: 10%;
+    margin-top: 0px; }
 
 .enterCode {
   padding-bottom: 2%; }
