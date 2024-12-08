@@ -147,6 +147,7 @@ def saveLogin():
             finally:
                 global currentAdmin
                 currentAdmin = True
+                return toPayment()
                 conn.close()
 
 
@@ -198,6 +199,7 @@ def checkLogin():
         except:
             msg = "there was an error in verifying login"
         finally:
+            return toPayment()
             conn.close()
     else:
         return render_template("login_invalid.html")
@@ -212,7 +214,6 @@ def checkCode():
     codeInput = request.form.get("codeInput", default = "Error")
     loggedIn = False
     
-
     try:
         conn = sqlite3.connect("database.db")
         cur = conn.cursor()
@@ -231,11 +232,28 @@ def checkCode():
             codePresent = True
             global currentAdmin
             currentAdmin = False
+            return toPayment()
             return redirect('/Home')
             break
     if codePresent == False:
         return render_template("code_invalid.html")
 
+def toPayment():
+    try:
+        conn = sqlite3.connect("database.db")
+        cur = conn.cursor()
+        cur.execute("SELECT Paid FROM CompanyLogin WHERE CompanyID = ?;", [currentID])
+        paid = cur.fetchone()[0]
+    except:
+        print("there was an error in fetching")
+    finally:
+        conn.close()
+    
+    if paid == "No":
+        if currentAdmin == True:
+            return redirect("/Payment")
+        else:
+            return "Your company yas not yet paid."
 
 @app.route('/Quiz')
 def quiz_redirect():
