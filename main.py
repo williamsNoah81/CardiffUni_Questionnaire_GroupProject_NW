@@ -269,9 +269,8 @@ def toPayment():
 @app.route('/Payment/Pay', methods = ["POST"] )
 def madePayment():
     """
-    Checks the inputted code against the codes in the database, if not found, shows the invalid page
-    companyID is stored for the login.
-    :return: invalid login page, homepage url
+    Changes the status of the paid value for the chosen company.
+    :return: Home url
     """
     try:
         conn = sqlite3.connect("database.db")
@@ -289,6 +288,35 @@ def madePayment():
     finally:
         conn.close()
         return redirect("/Home")
+
+@app.route('/Payment/Code', methods = ["POST"] )
+def skipPayment():
+    """
+    Changes the status of the paid value for the chosen company if the code is correct.
+    :return: Home url
+    """
+    codeFree = request.form.get("codeFree", default = "Error")
+    if codeFree == "free":
+        try:
+            conn = sqlite3.connect("database.db")
+            cur = conn.cursor()
+            cur.execute("""
+            UPDATE CompanyLogin
+            SET Paid = 'Yes'
+            WHERE CompanyID = ?;
+            """
+            ,[currentID])
+            conn.commit()
+        except:
+            cur.rollback()
+            print("there was an error in updating")
+        finally:
+            conn.close()
+            return redirect("/Home")
+    else:
+        return redirect("/Payment")
+
+    
 
 @app.route('/Quiz')
 def quiz_redirect():

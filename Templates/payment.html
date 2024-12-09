@@ -20,10 +20,10 @@
 <body>
     {% block content %}
     <div class = "payment">
-      <form action="/Payment/Pay" class = "codeFree" method = "POST" novalidate>
+      <form action="/Payment/Code" class = "codeFree" method = "POST" novalidate>
         <div class="input-group mb-3">
           <label for="codeInput">Enter code for free access.</label>
-          <input type="text" id="codeInput" class="form-control" placeholder="X" name = "codeInput" aria-describedby = "enterButton">
+          <input type="text" id="codeInput" class="form-control" placeholder="X" name = "codeFree" aria-describedby = "enterButton">
           <button type="submit" class="btn btn-primary" id = "enterButton">Enter</button>
         </div>
         <p class = "or">OR:</p>
