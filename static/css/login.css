@@ -6,7 +6,6 @@
     width: 85%;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
   .login_signup_form button, .payment button {
-    margin-top: 10px;
     width: fit-content; }
 
 .LogIn .SignUp {
@@ -36,3 +35,9 @@
   width: 80%; }
   .alert img {
     height: 5%; }
+
+.codeFree {
+  border-bottom: solid 1px;
+  margin-bottom: 2%; }
+  .codeFree .or {
+    padding-top: 1%; }

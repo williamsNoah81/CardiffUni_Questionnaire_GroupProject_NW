@@ -8,7 +8,6 @@
         box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     }
     button{
-        margin-top: 10px;
         width: fit-content;
     }
 }
@@ -48,5 +47,13 @@
     width: 80%;
     img {
         height: 5%;
+    }
+}
+
+.codeFree {
+    border-bottom: solid 1px;
+    margin-bottom: 2%;
+    .or {
+        padding-top: 1%;
     }
 }
