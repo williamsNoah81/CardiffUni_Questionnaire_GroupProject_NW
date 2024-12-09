@@ -147,7 +147,9 @@ def saveLogin():
             finally:
                 global currentAdmin
                 currentAdmin = True
-                return toPayment()
+                paid = toPayment()
+                if paid == False:
+                    return redirect("/Payment")
                 conn.close()
 
 
@@ -199,7 +201,9 @@ def checkLogin():
         except:
             msg = "there was an error in verifying login"
         finally:
-            return toPayment()
+            paid = toPayment()
+            if paid == False:
+                return redirect("/Payment")
             conn.close()
     else:
         return render_template("login_invalid.html")
@@ -232,8 +236,11 @@ def checkCode():
             codePresent = True
             global currentAdmin
             currentAdmin = False
-            return toPayment()
-            return redirect('/Home')
+            paid = toPayment()
+            if paid == False:
+                return "Your company yas not yet paid."
+            else:
+                return redirect('/Home')
             break
     if codePresent == False:
         return render_template("code_invalid.html")
@@ -242,7 +249,7 @@ def toPayment():
     """
     Checks if a company has paid and if not, takes an admin to payment page
     and a user to a message.
-    :return: payment url, message for users without the company having paid
+    :return: paid boolean
     """
     try:
         conn = sqlite3.connect("database.db")
@@ -255,10 +262,9 @@ def toPayment():
         conn.close()
     
     if paid == "No":
-        if currentAdmin == True:
-            return redirect("/Payment")
-        else:
-            return "Your company yas not yet paid."
+        return False
+    else:
+        return True
 
 @app.route('/Payment/Pay', methods = ["POST"] )
 def madePayment():
@@ -270,9 +276,15 @@ def madePayment():
     try:
         conn = sqlite3.connect("database.db")
         cur = conn.cursor()
-        cur.execute("UPDATE CompanyLogin SET Paid = 'Yes' WHERE CompanyID = ?;", [currentID])
-        paid = cur.fetchone()[0]
+        cur.execute("""
+        UPDATE CompanyLogin
+        SET Paid = 'Yes'
+        WHERE CompanyID = ?;
+        """
+        ,[currentID])
+        conn.commit()
     except:
+        cur.rollback()
         print("there was an error in updating")
     finally:
         conn.close()
