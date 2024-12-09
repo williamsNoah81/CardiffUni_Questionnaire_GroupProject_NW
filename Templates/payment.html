@@ -20,7 +20,7 @@
 <body>
     {% block content %}
     <div class = "payment">
-        <form id = "MakePayment" action = "" method = "POST" class="row g-3 needs-validation" novalidate>
+        <form id = "MakePayment" action = "/Payment/Pay" method = "POST" class="row g-3 needs-validation" novalidate>
           <div class="mb-3">              
             <label for="cardholderName" class="form-label">Name of Card Holder</label>
             <input name = "cardholderName" required type="text" class="form-control" id="cardholderName" aria-describedby="nameText">
@@ -43,7 +43,7 @@
             <label for="expiry" class="form-label">Expiry Date</label>
             <div class = "col" id = "expiry">
               <label for="Months" class="form-label">Month</label>
-              <select class="form-control" id="Months">
+              <select required class="form-control" id="Months">
                   <option value=1>1</option>
                   <option value=2>2</option>
                   <option value=3>3</option>
@@ -60,7 +60,7 @@
             </div>
             <div class = "col">
                 <label for="exampleDataList" class="form-label">Year</label>
-                <input class="form-control" type = "text" id="year">
+                <input required class="form-control" type = "text" id="year">
             </div>
           </div>
 
@@ -68,6 +68,9 @@
           
         </form>
       </div>
+    {% endblock %}
+    {% block extra_js %}
+    <script src = "/static/js/Login_Script.js "></script>
     {% endblock %}
 </body>
 </html>

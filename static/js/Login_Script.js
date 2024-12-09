@@ -45,7 +45,7 @@ function changeForm(){
 //     return Username, Password, PasswordConfirm;
 // }
 
-function validCheck(){
+function passwordCheck(){
     /**
     * gives custom invalid messages for inputs in the signup form.
     */

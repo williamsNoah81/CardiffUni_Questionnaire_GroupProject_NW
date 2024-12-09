@@ -239,6 +239,11 @@ def checkCode():
         return render_template("code_invalid.html")
 
 def toPayment():
+    """
+    Checks if a company has paid and if not, takes an admin to payment page
+    and a user to a message.
+    :return: payment url, message for users without the company having paid
+    """
     try:
         conn = sqlite3.connect("database.db")
         cur = conn.cursor()
@@ -254,6 +259,24 @@ def toPayment():
             return redirect("/Payment")
         else:
             return "Your company yas not yet paid."
+
+@app.route('/Payment/Pay', methods = ["POST"] )
+def madePayment():
+    """
+    Checks the inputted code against the codes in the database, if not found, shows the invalid page
+    companyID is stored for the login.
+    :return: invalid login page, homepage url
+    """
+    try:
+        conn = sqlite3.connect("database.db")
+        cur = conn.cursor()
+        cur.execute("UPDATE CompanyLogin SET Paid = 'Yes' WHERE CompanyID = ?;", [currentID])
+        paid = cur.fetchone()[0]
+    except:
+        print("there was an error in updating")
+    finally:
+        conn.close()
+        return redirect("/Home")
 
 @app.route('/Quiz')
 def quiz_redirect():
