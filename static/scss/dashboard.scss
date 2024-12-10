@@ -1,27 +1,167 @@
-//Importing styles from company info file
+// Import base styles
 @import "company_info_styles.scss";
+@import "quiz.scss";
 
+// Variables
+$primary-gradient: linear-gradient(45deg, #4340eb, #35d4f4);
+$card-gradient: linear-gradient(145deg, #ffffff, #f6f7f9);
+$hover-gradient: linear-gradient(145deg, #ffffff, #f0f3ff);
+$transition-base: all 0.3s ease;
+$border-radius-lg: 15px;
+$border-radius-md: 10px;
+$shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.05);
+$shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.1);
 
-//Custom Text Element Styling
-h3{
+// Typography Styles
+h3 {
     padding: 1rem;
     margin: 0.5rem;
+    font-weight: 600;
+    color: #2d3748;
 }
 
-//Fade-in Animations for User Dashboard
-.stats-fade-in, .container-fluid, .headerBlock{
+h5 {
+    text-align: center;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    color: #4a5568;
+}
+
+// Dashboard Title Styling
+.dashboard-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 1rem;
+    background: $primary-gradient;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dashboard-subtitle {
+    font-size: 1.1rem;
+    text-align: center;
+    color: #6c757d;
+    margin-bottom: 3rem;
+}
+
+// Card Styling
+.card {
+    transition: $transition-base;
+    border: none;
+    background: $card-gradient;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+
+    .card-body {
+        padding: 1.5rem;
+        box-shadow: $shadow-sm;
+
+        .icon-container {
+            height: 60px;
+            width: 60px;
+            border-radius: 50%;
+            margin: 0 auto 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #f0f3ff, #e6e9f5);
+
+            i {
+                font-size: 1.5rem;
+                background: $primary-gradient;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+        }
+    }
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: $shadow-lg;
+        background: $hover-gradient;
+    }
+}
+
+// Quick Actions Styling
+#quickActionsGrid {
+    margin-bottom: 2rem;
+
+    .action-button {
+        padding: 0.5rem 1.25rem;
+        border-radius: 25px;
+        font-weight: 500;
+        transition: $transition-base;
+        background: linear-gradient(145deg, #f0f3ff, #ffffff);
+        border: 1px solid rgba(67, 64, 235, 0.1);
+
+        &:hover {
+            background: $primary-gradient;
+            color: white;
+            border-color: transparent;
+        }
+    }
+}
+
+// Form Styling
+.question-form {
+    background: white;
+    border-radius: $border-radius-lg;
+    padding: 2rem;
+    box-shadow: $shadow-sm;
+
+    .form-control {
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: $border-radius-md;
+        padding: 0.75rem 1rem;
+        transition: $transition-base;
+
+        &:focus {
+            box-shadow: 0 0 0 3px rgba(67, 64, 235, 0.1);
+            border-color: #4340eb;
+        }
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: #495057;
+        margin-bottom: 0.5rem;
+    }
+
+    .answer-group {
+        background: #f8f9fa;
+        border-radius: $border-radius-md;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+
+        .weight-input {
+            background: white;
+            border-radius: 8px;
+        }
+    }
+}
+
+// Animation Classes
+.stats-fade-in,
+.container-fluid,
+.headerBlock {
     animation: fadeInUp 0.8s ease-out forwards;
     opacity: 0;
     transform: translateY(20px);
 }
 
-.chart-container, .container-fluid, .headerBlock{
+.chart-container,
+.container-fluid,
+.headerBlock,
+#quizContainer,
+.divider {
     animation: scaleIn 0.6s ease-out forwards;
     opacity: 0;
     transform: scale(0.95);
     animation-delay: 0.3s;
 }
 
+// Animations
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -44,23 +184,21 @@ h3{
     }
 }
 
-/* Optional hover effects for cards */
-.card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
+// Responsive Layout
+@media (max-width: 768px) {
+    .container-fluid {
+        padding: 1rem;
+    }
 
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: $box-shadow;
-}
+    .dashboard-title {
+        font-size: 2rem;
+    }
 
+    .quick-actions-grid {
+        grid-template-columns: 1fr;
+    }
 
-//Chart Container Styling
-.card-body{
-    box-shadow: $box-shadow;
-}
-
-//Quick Actions Styling
-#quickActionsGrid{
-    margin-bottom: 1rem;
+    .card {
+        margin-bottom: 1rem;
+    }
 }
