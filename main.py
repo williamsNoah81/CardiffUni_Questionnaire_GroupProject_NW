@@ -604,5 +604,37 @@ def addQuestion():
                 conn.close()
 
     return redirect('/dashboard')
+
+@app.route('/addDepartment', methods=['GET', 'POST'])
+def addDepartment():
+    if request.method == 'POST':
+        try:
+            conn = sqlite3.connect('database.db')
+            cursor = conn.cursor()
+
+            # Insert the new department
+            department_sql = '''
+            INSERT INTO Department (CompanyID, DepartmentID, DepartmentName) 
+            VALUES (1, 1, ?)
+            '''
+
+            department_name = request.form['i_department']
+
+            cursor.execute(department_sql, (department_name))
+
+            conn.commit()
+            return redirect('/dashboard')
+
+        except sqlite3.Error as e:
+            print(f"Database error: {e}")
+            if conn:
+                conn.rollback()
+            return "Error adding question", 500
+        finally:
+            if conn:
+                conn.close()
+
+    return redirect('/dashboard')
+
 if __name__ == '__main__':
     app.run(debug=True)
