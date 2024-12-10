@@ -21,17 +21,17 @@
 <body>
     <!-- adding the main content of the file -->
     {% block content %}
-    {% block invlaidMessage %}
+    {% block invalidMessage %}
     {% endblock %}
     <a href="/Code"><button class = "btn btn-success" >I am not the admin</button></a>
     <section class = "login_signup_form">
-      <form id = "Select" class = "selectForm" action = "/Payment/Code">
+      <form id = "Select" class = "selectForm">
         <div class="input-group mb-3">
           <select class="form-select" aria-label="Select form" ID = "selectForm" aria-describedby="selectButton">
             <option selected value = "0">Log in</option>
             <option value = "1">Sign up</option>
           </select>
-          <button type="button" class="btn btn-success" id="selectButton">Select</button>
+          <button type="button" class="btn btn-success" id="selectButton" onclick = changeForm()>Select</button>
         </div>
       </form>
         

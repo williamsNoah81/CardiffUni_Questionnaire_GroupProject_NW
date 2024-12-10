@@ -224,7 +224,7 @@ def checkCode():
         cur.execute("SELECT CompanyID, CompanyCode FROM CompanyLogin")
         Codes = cur.fetchall()
     except:
-        print("there was an error in fetching")
+        return "there was an error in fetching"
     finally:
         conn.close()
 
@@ -238,7 +238,7 @@ def checkCode():
             currentAdmin = False
             paid = toPayment()
             if paid == False:
-                return "Your company yas not yet paid."
+                return render_template("code_invalid.html")
             else:
                 return redirect('/Home')
             break
