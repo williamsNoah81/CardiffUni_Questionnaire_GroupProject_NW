@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     })
 })
 
+
 function changeForm(){
     /**
     * swaps the shown form depending on the select box.
@@ -37,13 +38,6 @@ function changeForm(){
     }
 }
 
-// function getSignUp(){
-//     const Username = document.forms["SignUp"]["companyNameSignUp"];
-//     const Password = document.forms["SignUp"]["passwordSignUp"];
-//     const PasswordConfirm = document.forms["SignUp"]["passwordConfirm"];
-
-//     return Username, Password, PasswordConfirm;
-// }
 
 function passwordCheck(){
     /**

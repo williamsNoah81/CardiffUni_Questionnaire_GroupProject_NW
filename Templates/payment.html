@@ -5,6 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- adding title -->
     {% block title %}
     Make Payment
     {% endblock %}
@@ -20,16 +21,25 @@
 <body>
     {% block content %}
     <div class = "payment">
+
+      <!-- form to input code for free access -->
       <form action="/Payment/Code" class = "codeFree" method = "POST" novalidate>
+
+        <!-- input group including the input box and an enter button to input a code -->
         <div class="input-group mb-3">
           <label for="codeInput">Enter code for free access.</label>
           <input type="text" id="codeInput" class="form-control" placeholder="X" name = "codeFree" aria-describedby = "enterButton">
           <button type="submit" class="btn btn-primary" id = "enterButton">Enter</button>
         </div>
+
+        <!-- devider between the different methods of access -->
         <p class = "or">OR:</p>
       </form>
 
+      <!-- form to input payment details, this form is fake and does not actually need real bank details -->
       <form id = "MakePayment" action = "/Payment/Pay" method = "POST" class="row g-3 needs-validation" novalidate>
+        
+        <!-- inputs for payment information -->
         <div class="mb-3">              
           <label for="cardholderName" class="form-label">Name of Card Holder</label>
           <input name = "cardholderName" required type="text" class="form-control" id="cardholderName" aria-describedby="nameText">
@@ -48,6 +58,7 @@
             <div id="numberText" class="form-text">Please input the security code.</div>
           </div>
 
+          <!-- expiry date uses a bootstrap grid and a select drop down for the month -->
           <div class="row g-3">
           <label for="expiry" class="form-label">Expiry Date</label>
           <div class = "col" id = "expiry">
@@ -73,11 +84,14 @@
           </div>
         </div>
 
+        <!-- submit button -->
         <button type="submit" class="btn btn-primary">Submit</button>
           
       </form>
     </div>
     {% endblock %}
+
+    <!-- vlovk for additional javascript -->
     {% block extra_js %}
     <script src = "/static/js/Login_Script.js "></script>
     {% endblock %}

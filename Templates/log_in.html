@@ -21,16 +21,23 @@
 <body>
     <!-- adding the main content of the file -->
     {% block content %}
+
+    <!-- created block for invalid page to show an alert -->
     {% block invalidMessage %}
     {% endblock %}
+
+    <!-- button to take the user to the code input -->
     <a href="/Code"><button class = "btn btn-success" >I am not the admin</button></a>
     <section class = "login_signup_form">
+      <!-- form to select desired form -->
       <form id = "Select" class = "selectForm">
         <div class="input-group mb-3">
+          <!-- drop down that choses log in/sign up -->
           <select class="form-select" aria-label="Select form" ID = "selectForm" aria-describedby="selectButton">
             <option selected value = "0">Log in</option>
             <option value = "1">Sign up</option>
           </select>
+          <!-- select button that calls the javascript to change the shown form -->
           <button type="button" class="btn btn-success" id="selectButton" onclick = changeForm()>Select</button>
         </div>
       </form>
@@ -38,11 +45,13 @@
       <!-- Log in form -->
       <div ID = "LogInHide" class = "LogIn" >
         <form id = "LogIn" action = "http://127.0.0.1:5000/Login/Check" method = "POST" class="row g-3 needs-validation" novalidate>
+          <!-- company name field -->
           <div class="mb-3" id = "LogIn">
             <label for="companyName" class="form-label">Name of Company</label>
             <input name = "companyNameLogin" required type="text" class="form-control" id="companyNameLogIn">
           </div>
 
+          <!-- password field -->
           <div class="mb-3">
             <label for="password" class="form-label">Password</label>
             <input name = "passwordLogin" required type="password" class="form-control" id="passwordLogIn" aria-describedby="passwordText">
@@ -51,6 +60,7 @@
             </div>
           </div>
 
+          <!-- Log in submit button -->
           <button type="submit" class="btn btn-primary">Login</button>
         </form>
       </div>
@@ -58,18 +68,21 @@
       <!-- Sign Up form -->
       <div hidden ID = "SignUpHide" class = "SignUp">
         <form id = "SignUp" action = "http://127.0.0.1:5000/Login/Signup" method = "POST" class="row g-3 needs-validation" novalidate>
+          <!-- company name field -->
           <div class="mb-3">              
             <label for="companyName" class="form-label">Name of Company</label>
             <input name = "companyNameSignup" required type="text" class="form-control" id="companyNameSignUp" aria-describedby="nameText">
             <div id="nameText" class="form-text">This will act as your username</div>
           </div>
 
+          <!-- password field -->
           <div class="mb-3">
             <label for="passwordSignUp" class="form-label">Password</label>
             <input name = "passwordSignup" required type="password" class="form-control" id="passwordSignUp" aria-describedby="passwordText">
             <div id="passwordText" class="form-text">Do not share this password with anyone</div>
           </div>
 
+          <!-- confirm password field -->
           <div class="mb-3">
             <label for="passwordConfirm" class="form-label">Confirm Password</label>
             <input required type="password" class="form-control" id="passwordConfirm" oninput = passwordCheck()>
@@ -78,6 +91,7 @@
             </div>
           </div>
 
+          <!-- agree to terms and conditions checkbox -->
           <div class="col-12">
             <div class="form-check">
               <input required class="form-check-input" type="checkbox" value="" id="invalidCheck">
@@ -90,12 +104,14 @@
             </div>
           </div>
 
+          <!-- Sign up submit button -->
           <button type="submit" class="btn btn-primary">Sign up</button>
           
         </form>
       </div>
     </section>
     {% endblock %}
+    <!-- adding the link to the specific jaavscript file for this page -->
     {% block extra_js %}
     <script src = "/static/js/Login_Script.js "></script>
     {% endblock %}
