@@ -232,7 +232,7 @@ p {
     height: 50px;
     width: 0%; }
   to {
-    height: 260px;
+    height: 210px;
     width: 65%; } }
 
 @media (max-width: 768px) {
