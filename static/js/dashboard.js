@@ -1,222 +1,204 @@
-//Global variables
-let mainContent = document.getElementById('mainContent');
-let statsContainer = document.getElementById('statsOverview');
+// Initialize main containers and variables
+let mainContent = document.querySelector('.container-fluid');
+let chartsGrid = document.getElementById('chartsGrid');
 let userContainer = document.getElementById('userContainer');
+let currentChart = null;
 
-//Chart Design Handling:
-function createStatsOverview() {
-    if(userContainer){
-        userContainer.remove();
-    }
-    if (!mainContent) {
-        mainContent = document.createElement('div');
-        mainContent.id = 'mainContent';
-        const footer = document.querySelector('footer');
-        if (footer) {
-            footer.parentNode.insertBefore(mainContent, footer);
-        } else {
-            document.body.appendChild(mainContent);
-        }
+/**
+ * Handle Add User button click
+ */
+function handleAddUser() {
+    // Clear existing charts
+    if (userContainer) {
+        userContainer.innerHTML = '';
     }
 
-    statsContainer = document.createElement('div');
-    statsContainer.id = 'statsOverview';
-    statsContainer.className = 'container mb-5';
-    mainContent.appendChild(statsContainer);
+    // Create and display organization statistics
+    createStatsOverview('business');
+}
 
-    statsContainer.innerHTML = `
-        <div class="stats-fade-in">
-            <h2 class="mx-auto p-3">Stats Overview</h2>
-            <div class="row g-5">
-                <div class="col-12 col-md-6">
-                    <div class="card shadow-sm chart-container">
-                        <div class="card-body">
-                            <h5 class="card-title">Product Distribution</h5>
-                            <div style="height: 300px;">
-                                <canvas id="pieChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
+/**
+ * Create statistics overview
+ * @param {string} type - Type of statistics ('business' or 'individual')
+ */
+function createStatsOverview(type = 'individual') {
+    // Clear existing content
+    if (userContainer) {
+        userContainer.innerHTML = '';
+    }
+
+
+    // Create statistics section
+    const statsSection = document.createElement('div');
+    statsSection.id = 'maturityStats';
+    statsSection.className = 'container mb-5';
+
+    statsSection.innerHTML = `
+        <h2 class="text-center mb-4">Maturity Score Statistics</h2>
+        
+        <div class="button-group text-center mb-4">
+            <button id="businessStats" class="btn ${type === 'business' ? 'btn-primary' : 'btn-secondary'} me-2">Business Statistics</button>
+            <button id="individualStats" class="btn ${type === 'individual' ? 'btn-primary' : 'btn-secondary'}">Individual Statistics</button>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="h5 mb-0">${type === 'business' ? 'Organisation' : 'Individual'} Statistics</h3>
+            </div>
+            <div class="card-body">
+                <div id="orgChartsContainer" style="height: 300px;">
+                    <canvas id="statisticsChart"></canvas>
                 </div>
-                <div class="col-12 col-md-6">
-                    <div class="card shadow-sm chart-container">
-                        <div class="card-body">
-                            <h5 class="card-title">Monthly Sales</h5>
-                            <div style="height: 300px;">
-                                <canvas id="barChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="h5 mb-0">Detailed Statistics</h3>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Pillar</th>
+                                <th>Type</th>
+                                <th>Average Score</th>
+                                <th>Completion Rate</th>
+                                <th>Total Responses</th>
+                                <th>Last Updated</th>
+                            </tr>
+                        </thead>
+                        <tbody id="statsTableBody">
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     `;
 
-    initializeCharts();
+    chartsGrid.appendChild(statsSection);
+
+    // Add event listeners for buttons
+    document.getElementById('businessStats').addEventListener('click', () => updateView('business'));
+    document.getElementById('individualStats').addEventListener('click', () => updateView('individual'));
+
+    // Load initial statistics
+    loadStatistics(type);
 }
 
-// Global variables for chart instances
-let pieChart, barChart;
-const categories = ['Product A', 'Product B', 'Product C', 'Product D', 'Product E'];
-const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+/**
+ * Update the current view
+ * @param {string} type - Type of statistics to display
+ */
+async function updateView(type) {
+    // Update button states
+    document.getElementById('businessStats').classList.toggle('btn-primary', type === 'business');
+    document.getElementById('businessStats').classList.toggle('btn-secondary', type !== 'business');
+    document.getElementById('individualStats').classList.toggle('btn-primary', type === 'individual');
+    document.getElementById('individualStats').classList.toggle('btn-secondary', type !== 'individual');
 
-// Helper functions for random data
-function generateRandomData(min, max, count) {
-    return Array.from({ length: count }, () =>
-        Math.floor(Math.random() * (max - min + 1)) + min
-    );
+    // Update title here
+    const statsTitle = document.querySelector('.card-header .h5');
+    if (statsTitle) {
+        statsTitle.textContent = `${type === 'business' ? 'Organisation' : 'Individual'} Statistics`;
+    }
+
+    // Load new statistics
+    await loadStatistics(type);
 }
 
-function generateRandomColors(count, alpha = 0.8) {
-    return Array.from({ length: count }, () => {
-        const r = Math.floor(Math.random() * 256);
-        const g = Math.floor(Math.random() * 256);
-        const b = Math.floor(Math.random() * 256);
-        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-    });
-}
+/**
+ * Load statistics from the server
+ * @param {string} type - Type of statistics to load
+ */
+async function loadStatistics(type) {
+    try {
+        const response = await fetch(`/api/statistics/${type}`);
+        const data = await response.json();
 
-// Initialize charts with initial data
-function initializeCharts() {
-    const pieCtx = document.getElementById('pieChart').getContext('2d');
-    const barCtx = document.getElementById('barChart').getContext('2d');
-
-    // Initialize pie chart
-    pieChart = new Chart(pieCtx, {
-        type: 'pie',
-        data: {
-            labels: categories,
-            datasets: [{
-                label: 'Sales Distribution',
-                data: generateRandomData(10, 100, categories.length),
-                backgroundColor: generateRandomColors(categories.length),
-                borderWidth: 2
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            animation: {
-                duration: 1000,
-                easing: 'easeInOutQuart'
-            },
-            plugins: {
-                title: {
-                    display: true,
-                    text: 'Live Sales Distribution'
-                }
-            }
+        if (data.error) {
+            throw new Error(data.error);
         }
-    });
 
-    // Initialize bar chart
-    barChart = new Chart(barCtx, {
-        type: 'bar',
+        updateCharts(data);
+        updateStatisticsTable(data, type);
+    } catch (error) {
+        console.error('Error loading statistics:', error);
+        alert('Failed to load statistics. Please try again later.');
+    }
+}
+
+/**
+ * Update charts with new data
+ * @param {Object} data - Statistics data
+ */
+function updateCharts(data) {
+    const ctx = document.getElementById('statisticsChart')?.getContext('2d');
+    if (!ctx) return;
+
+    // Destroy existing chart if it exists
+    if (currentChart) {
+        currentChart.destroy();
+    }
+
+    const chartData = data.chartData;
+    const pillarNames = ['Leadership', 'Data Governance', 'AI', 'Data Management'];
+
+    currentChart = new Chart(ctx, {
+        type: 'line',
         data: {
-            labels: months,
-            datasets: [{
-                label: 'Monthly Sales',
-                data: generateRandomData(1000, 5000, months.length),
-                backgroundColor: generateRandomColors(months.length, 0.2),
-                borderColor: generateRandomColors(months.length, 1),
-                borderWidth: 1
-            }]
+            labels: chartData.map(d => d.month),
+            datasets: pillarNames.map((pillar, index) => ({
+                label: pillar,
+                data: chartData.map(d => d[`pillar${index + 1}`]),
+                borderColor: getChartColor(pillar),
+                tension: 0.1
+            }))
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            animation: {
-                duration: 1000,
-                easing: 'easeInOutQuart'
-            },
             scales: {
                 y: {
                     beginAtZero: true,
-                    ticks: {
-                        callback: value => `$${value}`
+                    max: 4,
+                    title: {
+                        display: true,
+                        text: 'Score'
                     }
-                }
-            },
-            plugins: {
-                title: {
-                    display: true,
-                    text: 'Live Monthly Sales'
                 }
             }
         }
     });
 }
 
-// Function to update charts with new random data (experimental)
-function updateCharts() {
-    // Update pie chart
-    pieChart.data.datasets[0].data = generateRandomData(10, 100, categories.length);
-    pieChart.data.datasets[0].backgroundColor = generateRandomColors(categories.length);
-    pieChart.update('active');
+/**
+ * Update statistics table
+ * @param {Object} data - Statistics data
+ * @param {string} type - Type of statistics
+ */
+function updateStatisticsTable(data, type) {
+    const tableBody = document.getElementById('statsTableBody');
+    if (!tableBody) return;
 
-    // Update bar chart
-    barChart.data.datasets[0].data = generateRandomData(1000, 5000, months.length);
-    barChart.data.datasets[0].backgroundColor = generateRandomColors(months.length, 0.2);
-    barChart.data.datasets[0].borderColor = generateRandomColors(months.length, 1);
-    barChart.update('active');
+    tableBody.innerHTML = data.tableData.map(row => `
+        <tr>
+            <td>${row.pillar}</td>
+            <td>${row.type}</td>
+            <td>${row.avgScore.toFixed(1)}</td>
+            <td>${row.completionRate.toFixed(1)}%</td>
+            <td>${row.responses}</td>
+            <td>${new Date(row.lastUpdated).toLocaleDateString()}</td>
+        </tr>
+    `).join('');
 }
 
-// Modified handleGenerateReport function (experimental)
-function handleGenerateReport() {
-    // Update the charts with new random data
-    updateCharts();
-}
-
-//User Handling
-//Adding users into the table. Deletes charts in order to save some space for User Table
-function handleAddUser(){
-    if(statsContainer){
-        statsContainer.remove();
-    }
-
-    userContainer = document.createElement('div');
-    userContainer.id = 'userContainer';
-    userContainer.className = 'container mb-5';
-
-    const userTable = `
-        <div class="stats-fade-in">
-            <h2 class="mx-auto p-3">User Management</h2>
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <h5 class="card-title">User List</h5>
-                    <div class="table-responsive">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Company Name</th>
-                                    <th><label id="jobLevel">Job Level</label></th>
-                                </tr>
-                            </thead>
-                            <tbody id="userTableBody">
-                                <!-- Sample user data -->
-                                <tr>
-                                    <td>Maven</td>
-                                    <td>John Doe</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-primary">Edit</button>
-                                        <button class="btn btn-sm btn-danger">Delete</button>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    `;
-
-    userContainer.innerHTML = userTable;
-    mainContent.appendChild(userContainer);
-}
-
-//Settings Design
+/**
+ * Handle settings button click
+ */
 function handleSettings() {
-    // Initialize mainContent if it doesn't exist
+    // Initialise mainContent if it doesn't exist
     if (!mainContent) {
         mainContent = document.createElement('div');
         mainContent.id = 'mainContent';
@@ -226,14 +208,6 @@ function handleSettings() {
         } else {
             document.body.appendChild(mainContent);
         }
-    }
-
-    // Remove other views if they exist
-    if(statsContainer) {
-        statsContainer.remove();
-    }
-    if(userContainer) {
-        userContainer.remove();
     }
 
     // Remove existing settings container if it exists
@@ -241,7 +215,6 @@ function handleSettings() {
     if(existingSettings) {
         existingSettings.remove();
     }
-
 
     // Create settings container
     const settingsContainer = document.createElement('div');
@@ -272,11 +245,6 @@ function handleSettings() {
                                     <option value="EST">Eastern Time</option>
                                     <option value="PST">Pacific Time</option>
                                 </select>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label"></label>
-                                <div class="form-check form-switch">
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -340,22 +308,69 @@ function handleSettings() {
                     </div>
                 </div>
 
-                <!-- Save Button -->
+                <!-- Save and Button -->
                 <div class="col-12 text-end">
-                    <button class="btn btn-primary" onclick="saveSettings()">
-                        Save Changes
+                    <button class="btn btn-primary" onclick="saveSettings(3000)">
+                        Save Settings
                     </button>
                 </div>
             </div>
         </div>
     `;
-
     mainContent.appendChild(settingsContainer);
 }
 
-// Function to handle settings save (to be implemented)
 function saveSettings() {
-    // Add your save logic here
-    alert('Settings saved successfully!');
+    alert('Settings saved!');
+    location.reload();
 }
 
+
+/**
+ * Get color for chart elements
+ * @param {string} pillar - Pillar name
+ * @returns {string} Color string
+ */
+function getChartColor(pillar) {
+    const colors = {
+        'Leadership': 'rgb(75, 192, 192)',
+        'Data Governance': 'rgb(153, 102, 255)',
+        'AI': 'rgb(255, 159, 64)',
+        'Data Management': 'rgb(255, 99, 132)'
+    };
+    return colors[pillar] || 'rgb(75, 192, 192)';
+}
+
+// Initialise form handling when document loads
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize form submission handler
+    const questionForm = document.querySelector('form');
+    if (questionForm) {
+        questionForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            try {
+                const formData = new FormData(this);
+                const response = await fetch('/addQuestion', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to add question');
+                }
+
+                alert('Question added successfully');
+                this.reset();
+
+                // Refresh statistics if they're being displayed
+                if (document.getElementById('maturityStats')) {
+                    loadStatistics('business');
+                }
+            } catch (error) {
+                console.error('Error adding question:', error);
+                alert('Failed to add question. Please try again.');
+            }
+        });
+    }
+});
