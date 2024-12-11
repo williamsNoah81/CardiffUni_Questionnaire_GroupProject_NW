@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block title %}
+    Enter Code
+    {% endblock %}
+
+    <!-- adding my stylesheet -->
+    {% block page_styles %}
+    {% assets "Login_scss" %}
+    <link rel="stylesheet" href="{{ ASSET_URL }}">
+    {% endassets %}
+    {% endblock %}
+</head>
+<body>
+    {% block content %}
+    {% block invlaidMessage %}
+    {% endblock %}
+    <section class = "enterCode .container-sm">
+        <a href="/Login"><button class = "btn btn-success" >I am the admin</button></a>
+        <form action="http://127.0.0.1:5000/Code/Check" class = "codeBox" method = "POST" novalidate>
+            <label for="codeInput">Please enter the code given to you by your organisation.</label>
+            <input type="text" id="codeInput" class="form-control" placeholder="XXXXXX" name = "codeInput">
+
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+    </section>
+    {% endblock %}
+</body>
+</html>
