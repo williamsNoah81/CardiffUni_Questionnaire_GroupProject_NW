@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     {% block page_styles %}
-    <link rel="stylesheet" href="/static/dashboard-style.css">
+    <link rel="stylesheet" href="/static/css/dashboard-style.css">
     {% endblock %}
 
 
@@ -15,12 +15,12 @@
 
 {% block content %}
 <body>
-    
     <div class="header">
         <h1 class="headtextmain">Welcome to Data Maturity Assessment</h1>
         <h2 class="headtextsub">Select an assessment to begin your journey</h2>
     </div>
 
+    <!-- This is the message box used for the two quizes that haven't been completed. This is functional with Javascript -->
     <div class="messagebox">
         <h1 class="boxtext">This quiz isn't ready yet.</h1>
         <h2 class="boxtext">Come back later!</h2>
@@ -29,6 +29,7 @@
 
     <div class="translayer"></div>
 
+    <!-- The grid container holding all four quiz options -->
     <section class="QuizContainer">
         <div class="quizbox">
             Leadership<br>
