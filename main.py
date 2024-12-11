@@ -613,12 +613,15 @@ def addDepartment():
             cursor = conn.cursor()
 
             department_name = request.form.get("i_department")
-            d_ID = "3"
-            C_id = "5"
+            d_ID = "1"
+            
+            # Checks Company ID that is currently signed in.
+            global currentID
+            company_id = currentID
 
             cursor.execute(
                 "INSERT INTO Department ('CompanyID', 'DepartmentID', 'DepartmentName') VALUES(?,?,?)",
-                (C_id, d_ID, department_name)
+                (company_id, d_ID, department_name)
                 )
 
             conn.commit()
