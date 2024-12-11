@@ -1,4 +1,4 @@
-.login_signup_form {
+.login_signup_form, .payment {
     padding: 30px;
     .mb-3 {
         padding: 10px;
@@ -8,7 +8,6 @@
         box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     }
     button{
-        margin-top: 5px;
         width: fit-content;
     }
 }
@@ -25,6 +24,7 @@
     button{
         float: right;
         margin-right: 10%;
+        margin-top: 0px;
     }
 }
 
@@ -48,5 +48,12 @@
     img {
         height: 5%;
     }
-    
+}
+
+.codeFree {
+    border-bottom: solid 1px;
+    margin-bottom: 2%;
+    .or {
+        padding-top: 1%;
+    }
 }

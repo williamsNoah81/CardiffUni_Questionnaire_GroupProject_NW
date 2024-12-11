@@ -290,6 +290,10 @@ def get_statistics_route(view_type):
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
+@app.route('/Payment')
+def OpenPayment():
+    return render_template('payment.html')
+
 @app.route('/Login/Signup', methods = ["POST", "GET"] )
 def saveLogin():
     """
@@ -301,9 +305,12 @@ def saveLogin():
     if request.method == "GET":
         return render_template("log_in.html")
     else:
+        # gathers the inputs of the name and password from the submitted form
         compName = request.form.get("companyNameSignup", default = "Error")
         password = request.form.get("passwordSignup", default = "Error")
 
+        # collects all codes in the database to check later on that the randomly generated 
+        # code is not the same as a preiously generated code 
         try:
             conn = sqlite3.connect("database.db")
             cur = conn.cursor()
@@ -314,8 +321,13 @@ def saveLogin():
         finally:
             conn.close()
 
+        # loops until the code is unique, this usually loops once,
+        # due to the small number of records created.
+        # This would not be very efficient in a larger database.
         validCode = False
         while not validCode:
+            # creates a six character string consisting of
+            # numbers and uppercase or lowercase letters
             code = ""
             currentChar = 0
             for i in range(0,6):
@@ -325,11 +337,15 @@ def saveLogin():
                     currentChar = str(random.randint(0,9))
                 code = code + currentChar
 
+            # checks if the code is unique and if it is, the loop ends
             validCode = True
             for value in codes:
                 if value == code:
                     validCode = False
 
+        # inserts a new record for the company in the company login table
+        # this then redirects the user to the home page
+        # as well as storing the companyID and whether or not the user is an admin
         try:
             conn = sqlite3.connect("database.db")
             cur = conn.cursor()
@@ -355,6 +371,10 @@ def saveLogin():
             finally:
                 global currentAdmin
                 currentAdmin = True
+                # checks if the company has paid, and if not, takes the suer to the payment page
+                paid = toPayment()
+                if paid == False:
+                    return redirect("/Payment")
                 conn.close()
 
 
@@ -367,10 +387,14 @@ def checkLogin():
     an alert for invalid details.
     :return: invalid login page, homepage url
     """
+
+    # gathers the inputs of the name and password from the submitted form
     compName = request.form.get("companyNameLogin", default = "Error")
     password = request.form.get("passwordLogin", default = "Error")
     loggedIn = False
 
+    # gathers the ID and names and IDs of all companies to be compared to
+    # again, this would be very inefficient with a larger database
     try:
         conn = sqlite3.connect("database.db")
         cur = conn.cursor()
@@ -383,11 +407,18 @@ def checkLogin():
 
     namePresent = False
     msg = "Username or password incorrect"
+
+    # checks if the inputted company name is present
     for name in Names:
         if name[1] == compName:
             namePresent = True
             ID = name[0]
             break
+
+    # if the name is present, then the password is found
+    # and compared against the password from the form.
+    # if the password is coprrect, the ID and admin status of the suer is stored
+    # and the user is taken to the home page.
     if namePresent:
         try:
             conn = sqlite3.connect("database.db")
@@ -407,6 +438,9 @@ def checkLogin():
         except:
             msg = "there was an error in verifying login"
         finally:
+            paid = toPayment()
+            if paid == False:
+                return redirect("/Payment")
             conn.close()
     else:
         return render_template("login_invalid.html")
@@ -419,20 +453,23 @@ def checkCode():
     companyID is stored for the login.
     :return: invalid login page, homepage url
     """
+    # getting the inputted code from the form
     codeInput = request.form.get("codeInput", default = "Error")
     loggedIn = False
 
-
+    # gets the IDs and code for all companies to compare
     try:
         conn = sqlite3.connect("database.db")
         cur = conn.cursor()
         cur.execute("SELECT CompanyID, CompanyCode FROM CompanyLogin")
         Codes = cur.fetchall()
     except:
-        print("there was an error in fetching")
+        return "there was an error in fetching"
     finally:
         conn.close()
 
+    #checks whether the code is present, and if it is, 
+    # logs the user in with the corresponding company ID and admin status
     codePresent = False
     for code in Codes:
         if code[1] == codeInput:
@@ -441,12 +478,101 @@ def checkCode():
             codePresent = True
             global currentAdmin
             currentAdmin = False
-            return redirect('/Home')
+            paid = toPayment()
+            if paid == False:
+                return render_template("code_invalid.html")
+            else:
+                return redirect('/Home')
             break
     if codePresent == False:
         return render_template("code_invalid.html")
->>>>>>> main.py
 
+def toPayment():
+    """
+    Checks if a company has paid and if not, takes an admin to payment page
+    and a user to a message.
+    :return: paid boolean
+    """
+    # uses the currentID to find the value of its paid field
+    try:
+        conn = sqlite3.connect("database.db")
+        cur = conn.cursor()
+        cur.execute("SELECT Paid FROM CompanyLogin WHERE CompanyID = ?;", [currentID])
+        paid = cur.fetchone()[0]
+    except:
+        print("there was an error in fetching")
+    finally:
+        conn.close()
+    
+    # returns true or false for whether the company has paid 
+    if paid == "No":
+        return False
+    else:
+        return True
+
+@app.route('/Payment/Pay', methods = ["POST"] )
+def madePayment():
+    """
+    Changes the status of the paid value for the chosen company.
+    :return: Home url
+    """
+    # uses the currentID to change the status of paid
+    # for the specific company, so that they do not need to pay again
+    try:
+        conn = sqlite3.connect("database.db")
+        cur = conn.cursor()
+        cur.execute("""
+        UPDATE CompanyLogin
+        SET Paid = 'Yes'
+        WHERE CompanyID = ?;
+        """
+        ,[currentID])
+        conn.commit()
+    except:
+        cur.rollback()
+        print("there was an error in updating")
+    finally:
+        conn.close()
+        return redirect("/Home")
+
+@app.route('/Payment/Code', methods = ["POST"] )
+def skipPayment():
+    """
+    Changes the status of the paid value for the chosen company if the code is correct.
+    :return: Home url
+    """
+    # gets the input from the code form
+    codeFree = request.form.get("codeFree", default = "Error")
+
+    # checks if the code is the corresponfing code to bypass payment,
+    # "free" should be replaced by a code from a table of codes in a database,
+    # which would then delete the code from the table, making it one time use.
+    if codeFree == "free":
+        try:
+            conn = sqlite3.connect("database.db")
+            cur = conn.cursor()
+            cur.execute("""
+            UPDATE CompanyLogin
+            SET Paid = 'Yes'
+            WHERE CompanyID = ?;
+            """
+            ,[currentID])
+            conn.commit()
+        except:
+            cur.rollback()
+            print("there was an error in updating")
+        finally:
+            conn.close()
+            return redirect("/Home")
+    else:
+        return redirect("/Payment")
+
+@app.route('/SignOut')
+def signOut():
+    global currentID, currentAdmin
+    currentID = 0
+    currentAdmin = False
+    return redirect("/Login")
 
 @app.route('/Quiz')
 def quiz_redirect():

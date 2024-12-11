@@ -16,7 +16,12 @@ document.addEventListener("DOMContentLoaded", () => {
     })
 })
 
+
 function changeForm(){
+    /**
+    * swaps the shown form depending on the select box.
+    */
+
     //gets the required elements as well as the value of the selected form
     const LogIn = document.getElementById("LogInHide");
     const SignUp = document.getElementById("SignUpHide");
@@ -33,15 +38,12 @@ function changeForm(){
     }
 }
 
-// function getSignUp(){
-//     const Username = document.forms["SignUp"]["companyNameSignUp"];
-//     const Password = document.forms["SignUp"]["passwordSignUp"];
-//     const PasswordConfirm = document.forms["SignUp"]["passwordConfirm"];
 
-//     return Username, Password, PasswordConfirm;
-// }
+function passwordCheck(){
+    /**
+    * gives custom invalid messages for inputs in the signup form.
+    */
 
-function validCheck(){
     // const Username = document.forms["SignUp"]["companyNameSignUp"];
     const Password = document.forms["SignUp"]["passwordSignUp"];
     const PasswordConfirm = document.forms["SignUp"]["passwordConfirm"];

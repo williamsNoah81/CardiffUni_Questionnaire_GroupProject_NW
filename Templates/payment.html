@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- adding title -->
+    {% block title %}
+    Make Payment
+    {% endblock %}
+
+    <!-- adding my stylesheet -->
+    {% block page_styles %}
+    {% assets "Login_scss" %}
+    <link rel="stylesheet" href="{{ ASSET_URL }}">
+    {% endassets %}
+    {% endblock %}
+
+</head>
+<body>
+    {% block content %}
+    <div class = "payment">
+
+      <!-- form to input code for free access -->
+      <form action="/Payment/Code" class = "codeFree" method = "POST" novalidate>
+
+        <!-- input group including the input box and an enter button to input a code -->
+        <div class="input-group mb-3">
+          <label for="codeInput">Enter code for free access.</label>
+          <input type="text" id="codeInput" class="form-control" placeholder="X" name = "codeFree" aria-describedby = "enterButton">
+          <button type="submit" class="btn btn-primary" id = "enterButton">Enter</button>
+        </div>
+
+        <!-- devider between the different methods of access -->
+        <p class = "or">OR:</p>
+      </form>
+
+      <!-- form to input payment details, this form is fake and does not actually need real bank details -->
+      <form id = "MakePayment" action = "/Payment/Pay" method = "POST" class="row g-3 needs-validation" novalidate>
+        
+        <!-- inputs for payment information -->
+        <div class="mb-3">              
+          <label for="cardholderName" class="form-label">Name of Card Holder</label>
+          <input name = "cardholderName" required type="text" class="form-control" id="cardholderName" aria-describedby="nameText">
+          <div id="nameText" class="form-text">This is on the front of the card.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="accountNumber" class="form-label">Account Number</label>
+          <input name = "accountNumber" required type="text" class="form-control" id="accountNumber" aria-describedby="numberText">
+          <div id="numberText" class="form-text">Please input the account number.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="accountSCode" class="form-label">Security Code</label>
+          <input name = "accountSCode" required type="text" class="form-control" id="accountSCode" aria-describedby="codeText">
+            <div id="numberText" class="form-text">Please input the security code.</div>
+          </div>
+
+          <!-- expiry date uses a bootstrap grid and a select drop down for the month -->
+          <div class="row g-3">
+          <label for="expiry" class="form-label">Expiry Date</label>
+          <div class = "col" id = "expiry">
+            <label for="Months" class="form-label">Month</label>
+            <select required class="form-control" id="Months">
+                <option value=1>1</option>
+                <option value=2>2</option>
+                <option value=3>3</option>
+                <option value=4>4</option>
+                <option value=5>5</option>
+                <option value=6>6</option>
+                <option value=7>7</option>
+                <option value=8>8</option>
+                <option value=9>9</option>
+                <option value=10>10</option>
+                <option value=11>11</option>
+                <option value=12>12</option>
+              </select>
+          </div>
+          <div class = "col">
+              <label for="exampleDataList" class="form-label">Year</label>
+              <input required class="form-control" type = "text" id="year">
+          </div>
+        </div>
+
+        <!-- submit button -->
+        <button type="submit" class="btn btn-primary">Submit</button>
+          
+      </form>
+    </div>
+    {% endblock %}
+
+    <!-- vlovk for additional javascript -->
+    {% block extra_js %}
+    <script src = "/static/js/Login_Script.js "></script>
+    {% endblock %}
+</body>
+</html>
