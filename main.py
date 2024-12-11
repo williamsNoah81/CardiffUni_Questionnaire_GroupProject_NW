@@ -612,15 +612,14 @@ def addDepartment():
             conn = sqlite3.connect('database.db')
             cursor = conn.cursor()
 
-            # Insert the new department
-            department_sql = '''
-            INSERT INTO Department (CompanyID, DepartmentID, DepartmentName) 
-            VALUES (1, 1, ?)
-            '''
+            department_name = request.form.get("i_department")
+            d_ID = "3"
+            C_id = "5"
 
-            department_name = request.form['i_department']
-
-            cursor.execute(department_sql, (department_name))
+            cursor.execute(
+                "INSERT INTO Department ('CompanyID', 'DepartmentID', 'DepartmentName') VALUES(?,?,?)",
+                (C_id, d_ID, department_name)
+                )
 
             conn.commit()
             return redirect('/dashboard')
