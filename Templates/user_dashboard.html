@@ -139,6 +139,48 @@
             </div>
         </form>
     </section>
+
+    <!-- Add Department Section -->
+    <section class="container mt-4">
+        <h2 class="section-title">Add Department</h2>
+        <p class="text-muted text-center mb-4">This will add new departments</p>
+
+        <form method="POST" action="/addDepartment" class="question-form">
+            <div class="col-8">
+                <label for="i_department" class="form-label">Department Name:</label>
+                <input type="text" class="form-control" id="i_department" name="i_department" required>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary px-4 py-2">Add Department</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Department List Section -->
+    <section class="container mt-4">
+        <h2 class="section-title">Departments</h2>
+        <p class="text-muted text-center mb-4">The current list of departments available.</p>
+
+        <div class="question-form">
+            <div class="col-8">
+                <label for="i_department" class="form-label"><h4 class="mb-3">Department Names:</h4></label>
+            </div>
+            <ol class="list-group list-group-numbered">
+                {% for Department in data %}
+                    <li class="list-group-item">
+                        {{Department[0]}}
+                        <form class="col-4" action="/delete">
+                            <select hidden name="dname">
+                                <option value={{Department[0]}} selected>{{Department[0]}}</option>
+                            </select>
+                            <button class="btn btn-danger">Delete</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ol>
+        </form>
+    </section>
     <hr class="divider" />
 </div>
 {% endblock %}

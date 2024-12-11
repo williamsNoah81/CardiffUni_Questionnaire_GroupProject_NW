@@ -252,7 +252,16 @@ def company_info():
 
 @app.route('/dashboard')
 def dashboard():
-    return render_template("user_dashboard.html")
+    try:
+        conn = sqlite3.connect("database.db")
+        cur = conn.cursor()
+        cur.execute("SELECT DepartmentName FROM Department WHERE CompanyID = ?;", [currentID])
+        d_list = cur.fetchall()
+    except:
+        print('There was an error', d_list)
+    finally:
+        conn.close()
+    return render_template("user_dashboard.html", data = d_list)
 
 @app.route('/FAQ')
 def FAQ():
@@ -609,5 +618,53 @@ def addQuestion():
                 conn.close()
 
     return redirect('/dashboard')
+
+@app.route('/addDepartment', methods=['GET', 'POST'])
+def addDepartment():
+    if request.method == 'POST':
+        try:
+            conn = sqlite3.connect('database.db')
+            cursor = conn.cursor()
+
+            department_name = request.form.get("i_department")
+            
+            # Checks Company ID that is currently signed in.
+            global currentID
+            company_id = currentID
+
+            cursor.execute(
+                "INSERT INTO Department ('CompanyID', 'DepartmentName') VALUES(?,?)",
+                (company_id, department_name)
+                )
+
+            conn.commit()
+            return redirect('/dashboard')
+
+        except sqlite3.Error as e:
+            print(f"Database error: {e}")
+            if conn:
+                conn.rollback()
+            return "Error adding question", 500
+        finally:
+            if conn:
+                conn.close()
+
+    return redirect('/dashboard')
+
+@app.route("/delete", methods = ["GET"])
+def deleteDepartment():
+    Department_name = request.args.get("dname", default = "Error")
+    
+    try:
+        conn = sqlite3.connect("database.db")
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM Department WHERE CompanyID = ? AND DepartmentName = ?;", [currentID, str(Department_name)])
+        conn.commit()
+    except:
+        print('Could not delete.', Department_name)
+    finally:
+        conn.close()
+        return redirect("/dashboard")
+
 if __name__ == '__main__':
     app.run(debug=True)

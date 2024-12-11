@@ -374,3 +374,32 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize form submission handler
+    const questionForm = document.querySelector('form');
+    if (questionForm) {
+        questionForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            try {
+                const formData = new FormData(this);
+                const response = await fetch('/addDepartment', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to add new department');
+                }
+
+                alert('Department added successfully');
+                this.reset();
+
+            } catch (error) {
+                console.error('Error adding department:', error);
+                alert('Failed to add new department. Please try again.');
+            }
+        });
+    }
+});
