@@ -353,7 +353,12 @@ def skipPayment():
     else:
         return redirect("/Payment")
 
-    
+@app.route('/SignOut')
+def signOut():
+    global currentID, currentAdmin
+    currentID = 0
+    currentAdmin = False
+    return redirect("/Login")
 
 @app.route('/Quiz')
 def quiz_redirect():
