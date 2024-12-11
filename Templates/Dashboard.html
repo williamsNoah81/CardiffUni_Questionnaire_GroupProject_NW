@@ -33,12 +33,14 @@
         <div class="quizbox">
             Leadership<br>
             10 Minutes • 15 Questions<br>
-            <button class="boxOneBtn">Start</button>
+            <br>
+            <a class="boxOneBtn" href="/Quiz">Start</a>
         </div>
         <div class="quizbox">
             Governance <br>
             30 minutes • 50 questions <br>
-            <button class="boxTwoBtn">Start</button>
+            <br>
+            <a class="boxTwoBtn" href="/Quiz">Start</a>
         </div>
         <div class="quizbox">
             Data Management <br> 
@@ -54,8 +56,9 @@
         
     </section>
 
+    {% block extra_js %}
     <script src="/static/js/quizdash.js"></script>
-        
+    {% endblock %}
 </body>
 
 {% endblock %}

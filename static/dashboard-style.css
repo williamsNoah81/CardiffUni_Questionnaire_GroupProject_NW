@@ -29,6 +29,14 @@ button {
 
 }
 
+a {
+    border-radius: 20px;
+    padding: 2% 13% 2% 13%;
+    border: none;
+    color: white;
+    margin-top: 3%;
+    text-decoration: none;
+}
 
 .boxOneBtn {
     background-color: rgb(90, 179, 90);
