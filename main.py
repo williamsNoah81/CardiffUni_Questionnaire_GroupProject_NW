@@ -271,6 +271,10 @@ def FAQ():
 def login():
     return render_template("log_in.html")
 
+@app.route('/Dashboard')
+def Dashboard():
+    return render_template("Dashboard.html")
+
 @app.route('/Code')
 def enterCode():
     return render_template('enter_code.html')
@@ -441,6 +445,7 @@ def checkCode():
             break
     if codePresent == False:
         return render_template("code_invalid.html")
+>>>>>>> main.py
 
 
 @app.route('/Quiz')

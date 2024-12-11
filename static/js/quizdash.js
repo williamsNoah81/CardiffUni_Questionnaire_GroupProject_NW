@@ -1,20 +1,23 @@
+// Grabs all elements used and assigns them to a variable
 var errorbox = document.querySelector('.messagebox');
 var exitbutton = document.querySelector('.exitwindow');
 var translayer = document.querySelector('.translayer');
 
-var quizBoxOne = document.querySelector('.boxThreeBtn');
-var quizBoxTwo = document.querySelector('.boxFourBtn');
+var quizBoxThree = document.querySelector('.boxThreeBtn');
+var quizBoxFour = document.querySelector('.boxFourBtn');
 
-quizBoxOne.addEventListener('click', function() {
+// On button click, change display of the message box to appear.
+quizBoxThree.addEventListener('click', function() {
     errorbox.style.display = 'block';
     translayer.style.display = 'block';
 });
 
-quizBoxTwo.addEventListener('click', function() {
+quizBoxFour.addEventListener('click', function() {
     errorbox.style.display = 'block';
     translayer.style.display = 'block';
 });
 
+// On button click, change display of message box to disappear.
 exitbutton.addEventListener('click', function() {
     errorbox.style.display = 'none';
     translayer.style.display = 'none';
