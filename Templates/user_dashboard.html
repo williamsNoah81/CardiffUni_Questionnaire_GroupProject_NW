@@ -165,6 +165,12 @@
         <form method="POST" action="/addDepartment" class="question-form">
             <div class="col-8">
                 <label for="i_department" class="form-label"><h4 class="mb-3">Department Names:</h4></label>
+                
+                <ol class="list-group list-group-numbered">
+                    {% for Department in data %}
+                        <li class="list-group-item">{{Department[0]}}</li>
+                    {% endfor %}
+                </ol>
             </div>
         </form>
     </section>

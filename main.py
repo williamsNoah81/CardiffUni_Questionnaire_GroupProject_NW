@@ -252,7 +252,16 @@ def company_info():
 
 @app.route('/dashboard')
 def dashboard():
-    return render_template("user_dashboard.html")
+    try:
+        conn = sqlite3.connect("database.db")
+        cur = conn.cursor()
+        cur.execute("SELECT DepartmentName FROM Department WHERE CompanyID = ?;", [currentID])
+        d_list = cur.fetchall()
+    except:
+        print('there was an error', d_list)
+    finally:
+        conn.close()
+    return render_template("user_dashboard.html", data = d_list)
 
 @app.route('/FAQ')
 def FAQ():
@@ -613,15 +622,14 @@ def addDepartment():
             cursor = conn.cursor()
 
             department_name = request.form.get("i_department")
-            d_ID = "1"
             
             # Checks Company ID that is currently signed in.
             global currentID
             company_id = currentID
 
             cursor.execute(
-                "INSERT INTO Department ('CompanyID', 'DepartmentID', 'DepartmentName') VALUES(?,?,?)",
-                (company_id, d_ID, department_name)
+                "INSERT INTO Department ('CompanyID', 'DepartmentName') VALUES(?,?)",
+                (company_id, department_name)
                 )
 
             conn.commit()
