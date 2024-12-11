@@ -162,16 +162,23 @@
         <h2 class="section-title">Departments</h2>
         <p class="text-muted text-center mb-4">The current list of departments available.</p>
 
-        <form method="POST" action="/addDepartment" class="question-form">
+        <div class="question-form">
             <div class="col-8">
                 <label for="i_department" class="form-label"><h4 class="mb-3">Department Names:</h4></label>
-                
-                <ol class="list-group list-group-numbered">
-                    {% for Department in data %}
-                        <li class="list-group-item">{{Department[0]}}</li>
-                    {% endfor %}
-                </ol>
             </div>
+            <ol class="list-group list-group-numbered">
+                {% for Department in data %}
+                    <li class="list-group-item">
+                        {{Department[0]}}
+                        <form class="col-4" action="/delete">
+                            <select hidden name="d_name">
+                                <option selected>{{Department[0]}}</option>
+                            </select>
+                            <button class="btn btn-danger">Delete</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ol>
         </form>
     </section>
     <hr class="divider" />

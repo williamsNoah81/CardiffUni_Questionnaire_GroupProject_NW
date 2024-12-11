@@ -258,7 +258,7 @@ def dashboard():
         cur.execute("SELECT DepartmentName FROM Department WHERE CompanyID = ?;", [currentID])
         d_list = cur.fetchall()
     except:
-        print('there was an error', d_list)
+        print('There was an error', d_list)
     finally:
         conn.close()
     return render_template("user_dashboard.html", data = d_list)
@@ -645,6 +645,22 @@ def addDepartment():
                 conn.close()
 
     return redirect('/dashboard')
+
+@app.route("/delete")
+def deleteDepartment():
+    Department_name = request.form.get("d_name", default = "Error")
+    
+    try:
+        conn = sqlite3.connect("database.db")
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM Department WHERE CompanyID = ? AND DepartmentName = ?;", [currentID, str(Department_name)])
+        print(Department_name)
+        conn.commit()
+    except:
+        print('Could not delete.', Department_name)
+    finally:
+        conn.close()
+        return redirect("/dashboard")
 
 if __name__ == '__main__':
     app.run(debug=True)
