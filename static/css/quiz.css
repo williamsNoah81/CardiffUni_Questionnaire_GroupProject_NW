@@ -112,108 +112,154 @@ p {
 
 .quiz-container {
   max-width: 800px;
-  margin: 0 auto;
-  padding: 1rem; }
-  .quiz-container h3 {
-    background-color: #F5F5F5;
-    padding: 1rem 1rem;
-    border-radius: 0.2rem; }
-  .quiz-container .card-header {
-    justify-content: center; }
-  @media (max-width: 768px) {
-    .quiz-container {
-      max-width: 100%;
-      padding: 1rem 0.5rem; }
-      .quiz-container .card-header {
-        padding: 1rem 0.5rem; }
-        .quiz-container .card-header h1 {
-          font-size: 1.2rem;
-          margin: 0; }
-      .quiz-container .card-body {
-        padding: 0.5rem; } }
-@media (max-width: 768px) {
-  .question-text h3 {
-    font-size: 1rem;
-    margin-bottom: 1.5rem;
-    background-color: #F5F5F5;
-    padding: .5rem 1rem;
-    border-radius: 0.2rem; } }
-
-@media (max-width: 768px) {
-  .quiz-options .quiz-choice {
-    margin-bottom: 1rem; }
-    .quiz-options .quiz-choice input[type="radio"] {
-      margin-right: 0.5rem; }
-    .quiz-options .quiz-choice label {
-      font-size: 0.9rem; } }
-
-@media (max-width: 768px) {
-  .progress-container {
-    margin: 1rem 0; }
-    .progress-container .progress-text {
-      font-size: 0.8rem;
-      color: #666;
-      margin-top: 0.5rem; } }
-
-.navigation-buttons {
-  display: flex;
-  gap: 1rem;
-  margin-top: 2rem;
-  flex-wrap: wrap;
-  justify-content: center; }
-  @media (max-width: 768px) {
-    .navigation-buttons {
-      gap: 0.5rem;
-      padding: 0.5rem; } }
-  @media (max-width: 768px) and (max-width: 480px) {
-    .navigation-buttons {
-      flex-direction: column;
-      gap: 0.75rem; } }
-  .navigation-buttons button {
-    flex: 1;
-    min-width: fit-content;
-    padding: 0.625rem 1.25rem;
+  margin: 2rem auto;
+  padding: 1rem;
+  animation: fadeIn 0.6s ease-out; }
+  .quiz-container .card {
     border: none;
-    border-radius: 4px;
-    cursor: pointer;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    background: linear-gradient(145deg, #ffffff, #f6f7f9); }
+    .quiz-container .card .card-header {
+      background: transparent;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      padding: 1.5rem; }
+      .quiz-container .card .card-header h1 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        margin: 0;
+        background: linear-gradient(45deg, #4340eb, #35d4f4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent; }
+    .quiz-container .card .card-body {
+      padding: 2rem; }
+  .quiz-container .question-text h3 {
+    font-size: 1.25rem;
+    color: #2d3748;
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem; }
+  .quiz-container .quiz-options .form-check {
+    margin: 1rem 0;
+    padding: 1rem;
+    border-radius: 10px;
+    background: white;
     transition: all 0.3s ease;
-    font-size: 0.9rem; }
-    @media (max-width: 768px) {
-      .navigation-buttons button {
-        padding: 0.5rem 1rem; }
-        .navigation-buttons button:active {
-          transform: scale(0.98); } }
-    @media (hover: none) {
-      .navigation-buttons button:hover {
-        transform: none;
-        box-shadow: none; } }
-  .navigation-buttons #prevBtn, .navigation-buttons .previous-button {
-    background-color: blue;
-    color: white; }
-    .navigation-buttons #prevBtn:hover:not(:disabled), .navigation-buttons .previous-button:hover:not(:disabled) {
-      background-color: #0000cc;
+    cursor: pointer; }
+    .quiz-container .quiz-options .form-check:hover {
       transform: translateY(-2px);
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
-    .navigation-buttons #prevBtn:disabled, .navigation-buttons .previous-button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed; }
-  .navigation-buttons #nextBtn, .navigation-buttons .next-button {
-    background-color: green;
-    color: white; }
-    .navigation-buttons #nextBtn:hover, .navigation-buttons .next-button:hover {
-      background-color: #004d00;
-      transform: translateY(-2px);
+    .quiz-container .quiz-options .form-check input[type="radio"] {
+      margin-right: 1rem; }
+    .quiz-container .quiz-options .form-check label {
+      font-size: 1rem;
+      color: #4a5568;
+      cursor: pointer; }
+  .quiz-container .progress-container {
+    margin: 2rem 0; }
+    .quiz-container .progress-container .progress {
+      height: 8px;
+      background-color: #edf2f7;
+      border-radius: 4px;
+      overflow: hidden; }
+      .quiz-container .progress-container .progress .progress-bar {
+        background: linear-gradient(45deg, #4340eb, #35d4f4);
+        transition: width 0.3s ease; }
+    .quiz-container .progress-container .progress-text {
+      margin-top: 0.75rem;
+      text-align: center;
+      color: #718096;
+      font-size: 0.9rem; }
+  .quiz-container .navigation-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem; }
+    .quiz-container .navigation-buttons button {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 25px;
+      font-weight: 500;
+      transition: all 0.3s ease; }
+      .quiz-container .navigation-buttons button.skip-button {
+        background: #f8f9fa;
+        color: #4a5568; }
+        .quiz-container .navigation-buttons button.skip-button:hover {
+          background: #e9ecef;
+          transform: translateY(-2px); }
+      .quiz-container .navigation-buttons button.previous-button {
+        background: #3498db;
+        color: white; }
+        .quiz-container .navigation-buttons button.previous-button:hover {
+          background: #217dbb;
+          transform: translateY(-2px); }
+      .quiz-container .navigation-buttons button.next-button {
+        background: #2ecc71;
+        color: white; }
+        .quiz-container .navigation-buttons button.next-button:hover {
+          background: #25a25a;
+          transform: translateY(-2px); }
+      .quiz-container .navigation-buttons button.submit-button {
+        background: #4340eb;
+        color: white; }
+        .quiz-container .navigation-buttons button.submit-button:hover {
+          background: #1b18e0;
+          transform: translateY(-2px); }
+  .quiz-container .i_avatar {
+    margin: 2rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem; }
+    .quiz-container .i_avatar img {
+      height: 150px;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
-  .navigation-buttons #skipBtn, .navigation-buttons .skip-button {
-    background-color: #d7d7d7; }
-    .navigation-buttons #skipBtn:hover, .navigation-buttons .skip-button:hover {
-      background-color: #bdbdbd;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
-  .navigation-buttons #submitBtn, .navigation-buttons .submit-button {
-    background-color: #007bff;
-    color: white; }
-    .navigation-buttons #submitBtn:hover, .navigation-buttons .submit-button:hover {
-      background-color: #0062cc;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+    .quiz-container .i_avatar .i_text {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      max-width: 65%;
+      font-style: italic;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: normal;
+      color: #4a5568;
+      animation: play 3s ease; }
+
+@keyframes play {
+  from {
+    height: 50px;
+    width: 0%; }
+  to {
+    height: 210px;
+    width: 65%; } }
+
+@media (max-width: 768px) {
+  .quiz-container {
+    padding: 1rem 1rem; }
+    .quiz-container .card-header h1 {
+      font-size: 1.5rem; }
+    .quiz-container .navigation-buttons {
+      flex-direction: column; }
+      .quiz-container .navigation-buttons button {
+        width: 100%; }
+    .quiz-container .i_avatar {
+      flex-direction: column;
+      text-align: center; }
+      .quiz-container .i_avatar .i_text {
+        max-width: 100%; } }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0; }
+  to {
+    opacity: 1; } }
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px); }
+  to {
+    opacity: 1;
+    transform: translateX(0); } }

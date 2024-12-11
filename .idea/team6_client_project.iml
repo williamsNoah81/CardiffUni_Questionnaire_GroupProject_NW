@@ -2,7 +2,7 @@
 <module type="WEB_MODULE" version="4">
   <component name="FacetManager">
     <facet type="Python" name="Python facet">
-      <configuration sdkName="Python 3.10 (team6_client_project)" />
+      <configuration sdkName="Python 3.12 virtualenv at C:\Users\c24059454\.virtualenvs\c24059454-ERMEcmUM" />
     </facet>
   </component>
   <component name="NewModuleRootManager">
@@ -14,7 +14,7 @@
     </content>
     <orderEntry type="jdk" jdkName="Python 3.10" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
-    <orderEntry type="library" name="Python 3.10 (team6_client_project) interpreter library" level="application" />
     <orderEntry type="library" name="bootstrap" level="application" />
+    <orderEntry type="library" name="Python 3.12 virtualenv at C:\Users\c24059454\.virtualenvs\c24059454-ERMEcmUM interpreter library" level="application" />
   </component>
 </module>

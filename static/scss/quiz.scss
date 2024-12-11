@@ -1,190 +1,247 @@
 @import "company_info_styles.scss";
 
-// Colour variables
-$primary-next-button: green;
-$primary-previous-button: blue;
-$primary-submit-button: #007bff;
-$primary-skip-button: #F0F0F0;
-
-//Variables for responsiveness
+// Color System
+$primary-gradient: linear-gradient(45deg, #4340eb, #35d4f4);
+$secondary-gradient: linear-gradient(145deg, #ffffff, #f6f7f9);
+$primary-next: #2ecc71;
+$primary-prev: #3498db;
+$primary-submit: #4340eb;
+$primary-skip: #f8f9fa;
 $hover-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 $mobile-breakpoint: 768px;
 $spacing: 1rem;
 
-// Quiz Container Styles
+// Enhanced Quiz Container
 .quiz-container {
   max-width: 800px;
-  margin: 0 auto;
+  margin: 2rem auto;
   padding: $spacing;
+  animation: fadeIn 0.6s ease-out;
 
-  h3 {
-    background-color: #F5F5F5;
-    padding: 1rem 1rem;
-    border-radius: 0.2rem;
-  }
-
-  .card-header {
-    justify-content: center;
-  }
-
-  @media (max-width: $mobile-breakpoint) {
-    max-width: 100%;
-    padding: $spacing 0.5rem;
+  .card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    background: $secondary-gradient;
 
     .card-header {
-      padding: 1rem 0.5rem;
+      background: transparent;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      padding: 1.5rem;
 
       h1 {
-        font-size: 1.2rem;
+        font-size: 1.75rem;
+        font-weight: 600;
         margin: 0;
+        background: $primary-gradient;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
       }
     }
 
     .card-body {
-      padding: 0.5rem;
+      padding: 2rem;
     }
   }
-}
 
-// Question Styles
-.question-text {
-  @media (max-width: $mobile-breakpoint) {
+  // Question Styling
+  .question-text {
     h3 {
-      font-size: 1rem;
+      font-size: 1.25rem;
+      color: #2d3748;
+      background: #f8f9fa;
+      padding: 1rem;
+      border-radius: 10px;
       margin-bottom: 1.5rem;
-      background-color: #F5F5F5;
-      padding: .5rem 1rem;
-      border-radius: 0.2rem;
     }
   }
-}
 
-// Options Styles
-.quiz-options {
-  @media (max-width: $mobile-breakpoint) {
-    .quiz-choice {
-      margin-bottom: 1rem;
+  // Options Styling
+  .quiz-options {
+    .form-check {
+      margin: 1rem 0;
+      padding: 1rem;
+      border-radius: 10px;
+      background: white;
+      transition: all 0.3s ease;
+      cursor: pointer;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: $hover-shadow;
+      }
 
       input[type="radio"] {
-        margin-right: 0.5rem;
+        margin-right: 1rem;
       }
 
       label {
-        font-size: 0.9rem;
+        font-size: 1rem;
+        color: #4a5568;
+        cursor: pointer;
       }
     }
   }
-}
 
-// Progress Bar Styles
-.progress-container {
-  @media (max-width: $mobile-breakpoint) {
-    margin: 1rem 0;
+  // Progress Bar Enhancement
+  .progress-container {
+    margin: 2rem 0;
+
+    .progress {
+      height: 8px;
+      background-color: #edf2f7;
+      border-radius: 4px;
+      overflow: hidden;
+
+      .progress-bar {
+        background: $primary-gradient;
+        transition: width 0.3s ease;
+      }
+    }
 
     .progress-text {
-      font-size: 0.8rem;
-      color: #666;
-      margin-top: 0.5rem;
+      margin-top: 0.75rem;
+      text-align: center;
+      color: #718096;
+      font-size: 0.9rem;
+    }
+  }
+
+  // Enhanced Navigation Buttons
+  .navigation-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+
+    button {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 25px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+
+      &.skip-button {
+        background: $primary-skip;
+        color: #4a5568;
+
+        &:hover {
+          background: darken($primary-skip, 5%);
+          transform: translateY(-2px);
+        }
+      }
+
+      &.previous-button {
+        background: $primary-prev;
+        color: white;
+
+        &:hover {
+          background: darken($primary-prev, 10%);
+          transform: translateY(-2px);
+        }
+      }
+
+      &.next-button {
+        background: $primary-next;
+        color: white;
+
+        &:hover {
+          background: darken($primary-next, 10%);
+          transform: translateY(-2px);
+        }
+      }
+
+      &.submit-button {
+        background: $primary-submit;
+        color: white;
+
+        &:hover {
+          background: darken($primary-submit, 10%);
+          transform: translateY(-2px);
+        }
+      }
+    }
+  }
+
+  // Avatar Enhancement
+  .i_avatar {
+    margin: 2rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+
+    img {
+      height: 150px;
+      box-shadow: $hover-shadow;
+    }
+
+    .i_text {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: $hover-shadow;
+      max-width: 65%;
+      font-style: italic;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: normal;
+      color: #4a5568;
+      animation: play 3s ease;
+    }
+  }
+  @keyframes play {
+    from {
+      height: 50px;
+      width: 0%;
+    }
+    to {
+      height: 210px;
+      width: 65%;
     }
   }
 }
 
-// Navigation Buttons Styling
-.navigation-buttons {
-  display: flex;
-  gap: 1rem;
-  margin-top: 2rem;
-  flex-wrap: wrap;
-  justify-content: center;
+// Responsive Design
+@media (max-width: $mobile-breakpoint) {
+  .quiz-container {
+    padding: $spacing 1rem;
 
-  @media (max-width: $mobile-breakpoint) {
-    gap: 0.5rem;
-    padding: 0.5rem;
+    .card-header h1 {
+      font-size: 1.5rem;
+    }
 
-    // Make buttons take full width on very small screens
-    @media (max-width: 480px) {
+    .navigation-buttons {
       flex-direction: column;
-      gap: 0.75rem;
-    }
-  }
 
-  // Common button styles
-  button {
-    flex: 1;
-    min-width: fit-content;
-    padding: 0.625rem 1.25rem;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 0.9rem;
-
-    @media (max-width: $mobile-breakpoint) {
-      padding: 0.5rem 1rem;
-
-      &:active {
-        transform: scale(0.98);
+      button {
+        width: 100%;
       }
     }
 
-    // Remove hover effects on touch devices
-    @media (hover: none) {
-      &:hover {
-        transform: none;
-        box-shadow: none;
+    .i_avatar {
+      flex-direction: column;
+      text-align: center;
+
+      .i_text {
+        max-width: 100%;
       }
     }
   }
+}
 
-  // Previous button
-  #prevBtn, .previous-button {
-    background-color: $primary-previous-button;
-    color: white;
+// Animations
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 
-    &:hover:not(:disabled) {
-      background-color: darken($primary-previous-button, 10%);
-      transform: translateY(-2px);
-      box-shadow: $hover-shadow;
-    }
-
-    &:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
   }
-
-  // Next button
-  #nextBtn, .next-button {
-    background-color: $primary-next-button;
-    color: white;
-
-    &:hover {
-      background-color: darken($primary-next-button, 10%);
-      transform: translateY(-2px);
-      box-shadow: $hover-shadow;
-    }
-  }
-
-  // Skip Button
-  #skipBtn, .skip-button {
-    background-color: darken($primary-skip-button, 10%);
-
-    &:hover {
-      background-color: darken($primary-skip-button, 20%);
-      transform: translateY(-2px);
-      box-shadow: $hover-shadow;
-    }
-  }
-
-  // Submit button
-  #submitBtn, .submit-button {
-    background-color: $primary-submit-button;
-    color: white;
-
-    &:hover {
-      background-color: darken($primary-submit-button, 10%);
-      transform: translateY(-2px);
-      box-shadow: $hover-shadow;
-    }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
