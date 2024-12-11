@@ -646,15 +646,14 @@ def addDepartment():
 
     return redirect('/dashboard')
 
-@app.route("/delete")
+@app.route("/delete", methods = ["GET"])
 def deleteDepartment():
-    Department_name = request.form.get("d_name", default = "Error")
+    Department_name = request.args.get("dname", default = "Error")
     
     try:
         conn = sqlite3.connect("database.db")
         cursor = conn.cursor()
         cursor.execute("DELETE FROM Department WHERE CompanyID = ? AND DepartmentName = ?;", [currentID, str(Department_name)])
-        print(Department_name)
         conn.commit()
     except:
         print('Could not delete.', Department_name)

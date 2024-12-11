@@ -171,8 +171,8 @@
                     <li class="list-group-item">
                         {{Department[0]}}
                         <form class="col-4" action="/delete">
-                            <select hidden name="d_name">
-                                <option selected>{{Department[0]}}</option>
+                            <select hidden name="dname">
+                                <option value={{Department[0]}} selected>{{Department[0]}}</option>
                             </select>
                             <button class="btn btn-danger">Delete</button>
                         </form>
