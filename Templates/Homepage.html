@@ -14,7 +14,11 @@
         
         <div ID = "Homepage" class = "Homepage">
             <div class = "Header">
-                <p class = "Header_Body">Maven</p>
+                <p class = "Header_Body">
+                    {% for Company in info %}
+                        {{Company[0]}}
+                    {% endfor %}
+                </p>
             </div>
         </div>
         

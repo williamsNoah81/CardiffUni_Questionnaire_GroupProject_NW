@@ -244,7 +244,17 @@ def OpenPage():
 
 @app.route('/Home')
 def Homepage():
-    return render_template('Homepage.html')
+    try:
+        conn = sqlite3.connect("database.db")
+        cur = conn.cursor()
+        cur.execute("SELECT CompanyName FROM CompanyLogin WHERE CompanyID = ?;", [currentID])
+        c_name = cur.fetchall()
+    except:
+        print('There was an error', c_name)
+    finally:
+        conn.close()
+     
+    return render_template('Homepage.html', info = c_name)
 
 @app.route('/company_info')
 def company_info():
