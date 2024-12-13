@@ -776,7 +776,7 @@ def addDepartment():
                 "INSERT INTO Department ('CompanyID', 'DepartmentName') VALUES(?,?)",
                 (company_id, department_name)
                 )
-
+#Comment
             conn.commit()
             return redirect('/dashboard')
 
