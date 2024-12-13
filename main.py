@@ -244,7 +244,17 @@ def OpenPage():
 
 @app.route('/Home')
 def Homepage():
-    return render_template('Homepage.html')
+    try:
+        conn = sqlite3.connect("database.db")
+        cur = conn.cursor()
+        cur.execute("SELECT CompanyName FROM CompanyLogin WHERE CompanyID = ?;", [currentID])
+        c_name = cur.fetchall()
+    except:
+        print('There was an error', c_name)
+    finally:
+        conn.close()
+     
+    return render_template('Homepage.html', info = c_name)
 
 @app.route('/company_info')
 def company_info():
@@ -717,18 +727,22 @@ def addQuestion():
             cursor.execute(question_sql, (pillar_id, question_type, question_text, new_order))
             question_id = cursor.lastrowid
 
-            # Insert the options
+            # Insert the options with predefined weights
             option_sql = '''
             INSERT INTO question_options (question_id, option_value, option_text, weight)
             VALUES (?, ?, ?, ?)
             '''
 
+            # Define weights mapping
+            weights = {'a': 1, 'b': 2, 'c': 3, 'd': 4}
+
+            # Insert options with their corresponding weights
             for letter in ['a', 'b', 'c', 'd']:
                 cursor.execute(option_sql, (
                     question_id,
                     letter,
                     request.form[f'option_{letter}'],
-                    request.form[f'weight_{letter}']
+                    weights[letter]  # Use predefined weight instead of form data
                 ))
 
             conn.commit()
@@ -762,7 +776,7 @@ def addDepartment():
                 "INSERT INTO Department ('CompanyID', 'DepartmentName') VALUES(?,?)",
                 (company_id, department_name)
                 )
-
+#Comment
             conn.commit()
             return redirect('/dashboard')
 
