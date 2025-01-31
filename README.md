@@ -9,7 +9,7 @@ CSS(minimal).
 Javascript.
 JSON.
 3rd party libraries (currently implementing bootstrap and SCSS).
-Database System (DB for SQLite should suffice.)
+Database System (DB Browser for SQLite should suffice.)
 Python.
 
 So far, we have been able to create a basic framework for the webpage to function off, however, we have been unable to get started on any of the following:
