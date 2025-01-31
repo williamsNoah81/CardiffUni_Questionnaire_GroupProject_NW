@@ -7,6 +7,7 @@ package Quiz {
 :Quiz system: --> (Process Quiz Answers)
 
 :Company Admin: --> (View Quiz Data)
+:Company Admin: --> (Edit Quiz)
 
 }
 
